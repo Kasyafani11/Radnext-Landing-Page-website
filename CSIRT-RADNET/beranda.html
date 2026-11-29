@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan CSIRT Indonesia - Tim Tanggap Insiden Siber Nasional</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Menghubungkan file CSS eksternal -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOP NOTIFICATION BAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:15027478"><i class="fa-solid fa-phone-volume" style="color:#F87171;"></i> 24/7 Hotline: <strong class="mono">150-CSIRT</strong></a>
+        <a href="mailto:cert@csirt.id"><i class="fa-solid fa-envelope"></i> <span class="mono">cert@csirt.id</span></a>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="mono pgp-tag" id="copyPgp" title="Salin Key ID PGP">PGP: 0x9B4F81C2 <i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        <span>|</span>
+        <span class="mono">ID</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="beranda.html" class="brand">
+        <img src="img/logo-radnext.png" alt="radneXt" class="brand-logo" width="376" height="200">
+        <div class="brand-text">
+          <strong>CSIRT INDONESIA</strong>
+          <span>TIM TANGGAP INSIDEN SIBER NASIONAL</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="profile.html">Profil</a></li>
+        <li><a href="beranda.html" class="active">Beranda</a></li>
+        <li><a href="pantau.html">Wilayah Pantau</a></li>
+        <li><a href="peringatansiber.html">Peringatan Siber</a></li>
+        <li><a href="edukasi.html">Edukasi & Media</a></li>
+        <li><a href="hubungikami.html">Hubungi Kami</a></li>
+        <li>
+          <button type="button" class="btn-lapor open-incident-modal">
+            <i class="fa-solid fa-triangle-exclamation"></i> LAPOR INSIDEN
+          </button>
+        </li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+  <!-- HERO BANNER -->
+  <header class="hero">
+    <div class="container hero-container">
+      <div class="hero-copy">
+        <h1>Layanan pertahanan, penanggulangan, dan mitigasi insiden siber</h1>
+        <p>Layanan CSIRT Indonesia untuk kementerian, lembaga, BUMN, dan pengelola infrastruktur informasi vital (IIV).</p>
+      </div>
+      <div class="hero-video">
+        <div class="video-frame" id="videoFrame">
+          <video id="profileVideo" width="1280" height="720" preload="metadata" playsinline poster="video/profil-csirt-poster.jpg">
+            <source src="video/YTDown.com_YouTube_Media_aC-DDre3dEc_Video-Profile-Computer-Security-Incident-Response-Team-CSIRT-LIPI_001_1080p.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video.
+          </video>
+          <button type="button" class="video-play" id="videoPlayBtn" aria-label="Putar video profil CSIRT LIPI">
+            <i class="fa-solid fa-play" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION: TAKSONOMI LAYANAN RFC 2350 -->
+  <section id="layanan" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Taksonomi layanan RFC 2350</span>
+        <h2>Tiga kategori layanan CSIRT</h2>
+        <p>Kami menyusun portofolio layanan ini mengikuti RFC 2350 dan regulasi keamanan siber nasional.</p>
+      </div>
+
+      <!-- KATEGORI 1 -->
+      <div class="category-wrapper cat-1">
+        <div class="category-header">
+          <div>
+            <span class="cat-pill">KATEGORI 1</span>
+            <h3>Respon Darurat & Mitigasi Langsung</h3>
+          </div>
+          <span class="category-sub">Layanan Utama / Reaktif (Reactive Services)</span>
+        </div>
+        <div class="service-grid-3">
+          <div class="service-card">
+            <div>
+              <h4>Penanganan Insiden Siber (Incident Handling &amp; Coordination)</h4>
+              <p>Penerimaan laporan ancaman, analisis triage cepat, tindakan mitigasi isolasi lalu lintas berbahaya, dan koordinasi pemulihan sistem secara menyeluruh.</p>
+            </div>
+            <div class="service-meta">
+              <span>SLA Respon: <strong>&lt; 15 Menit</strong></span>
+              <strong class="mono">Siaga 24/7</strong>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div></div>
+              <h4>Investigasi & Digital Forensics</h4>
+              <p>Akuisisi bukti digital, memory analysis, reverse engineering artefak malware berbahaya, dan penegakan rantai bukti (chain of custody) sesuai standar peradilan.</p>
+            </div>
+            <div class="service-meta">
+              <span>Pedoman forensik</span>
+              <strong class="mono">ISO/IEC 27037</strong>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div></div>
+              <h4>Bantuan Penanggulangan Darurat (On-Site CIRT)</h4>
+              <p>Pengerahan tim teknis tanggap darurat CSIRT ke lokasi fisik infrastruktur informasi vital yang mengalami gangguan kelumpuhan akibat insiden siber parah.</p>
+            </div>
+            <div class="service-meta">
+              <span>Pengerahan tim</span>
+              <strong class="mono">Seluruh Indonesia</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KATEGORI 2 -->
+      <div class="category-wrapper cat-2">
+        <div class="category-header">
+          <div>
+            <span class="cat-pill">KATEGORI 2</span>
+            <h3>Pencegahan & Deteksi Dini</h3>
+          </div>
+          <span class="category-sub">Layanan Proaktif (Proactive Services)</span>
+        </div>
+        <div class="service-grid-3">
+          <div class="service-card">
+            <div>
+              <div></div>
+              <h4>Asesmen Kerentanan & Uji Penetrasi (VAPT)</h4>
+              <p>Pengujian sistem web, API, infrastruktur jaringan instansi, simulasi eksploitasi terkendali, dan pelaporan rekomendasi remediasi celah keamanan berkala.</p>
+            </div>
+            <div class="service-meta">
+              <span>Metodologi</span>
+              <strong class="mono">OWASP & PTES</strong>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div></div>
+              <h4>Threat Intelligence & Early Warning</h4>
+              <p>Diseminasi indikator kompromi (IoC), pengawasan ancaman kebocoran data di dark web, serta buletin peringatan kerentanan keamanan siber secara real-time.</p>
+            </div>
+            <div class="service-meta">
+              <span>Umpan Data</span>
+              <strong class="mono">MISP & STIX/TAXII</strong>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div></div>
+              <h4>Audit Kepatuhan & Arsitektur Keamanan</h4>
+              <p>Penilaian kesesuaian arsitektur terhadap regulasi nasional ISO/IEC 27001, kerangka SPBE, UU PDP No. 27/2022, dan Perpres Pengamanan Infrastruktur Kritis.</p>
+            </div>
+            <div class="service-meta">
+              <span>Standar Regulasi</span>
+              <strong class="mono">BSSN & Komdigi</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KATEGORI 3 -->
+      <div class="category-wrapper cat-3">
+        <div class="category-header">
+          <div>
+            <span class="cat-pill">KATEGORI 3</span>
+            <h3>Pengembangan Kapabilitas & Tata Kelola</h3>
+          </div>
+          <span class="category-sub">Layanan Manajemen Kualitas Keamanan (Security Quality Management)</span>
+        </div>
+        <div class="service-grid-2">
+          <div class="service-card">
+            <div>
+              <div></div>
+              <h4>Edukasi & Pelatihan Cyber Drill / Tabletop Exercise</h4>
+              <p>Simulasi penanganan skenario krisis siber dan pelatihan teknis untuk personel IT instansi serta badan usaha.</p>
+            </div>
+            <div class="service-meta">
+              <span>Format Pelaksanaan</span>
+              <strong class="mono">Hybrid & Range Cyber</strong>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div></div>
+              <h4>Konsultasi Pembentukan CSIRT Sektoral / Instansi</h4>
+              <p>Pendampingan pembentukan tim CSIRT kementerian, lembaga daerah, dan holding BUMN. Cakupannya mencakup penyusunan mandat, SOP respons, dan integrasi RFC 2350.</p>
+            </div>
+            <div class="service-meta">
+              <span>Pedoman pembentukan</span>
+              <strong class="mono">RFC 2350</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: PANDUAN 4 LANGKAH PELAPORAN INSIDEN -->
+  <section class="guide-banner-section">
+    <div class="container">
+      <div class="guide-main-card">
+        <div class="guide-card-header">
+          <div>
+            <h2>Tata Cara & Langkah Pelaporan Insiden Siber</h2>
+            <p>Empat langkah pelaporan dan penanganan insiden keamanan.</p>
+          </div>
+          <span class="mono" style="font-size: 12px; background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 6px;">SOP-CSIRT-01</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div>
+              <div class="step-num"><span>01</span></div>
+              <h4>Isolasi Sistem & Jaringan</h4>
+              <p>Segera cabut kabel LAN atau nonaktifkan Wi-Fi perangkat terdampak. <strong>Jangan matikan daya listrik</strong> agar bukti memori RAM tetap utuh.</p>
+            </div>
+            <span class="step-badge">Amankan Volatile Data</span>
+          </div>
+
+          <div class="step-card">
+            <div>
+              <div class="step-num"><span>02</span></div>
+              <h4>Kumpulkan Bukti Forensik</h4>
+              <p>Amankan log server, rekaman paket (.pcap), tangkapan layar pesan ransom/defacement, dan hash berkas anomali untuk rantai bukti (Chain of Custody).</p>
+            </div>
+            <span class="step-badge">Ekstrak Log & Artefak</span>
+          </div>
+
+          <div class="step-card">
+            <div>
+              <div class="step-num"><span>03</span></div>
+              <h4>Klasifikasi TLP & Enkripsi</h4>
+              <p>Tentukan label TLP (RED/AMBER/GREEN) untuk batas kerahasiaan. Gunakan <strong>PGP Public Key Resmi CSIRT</strong> untuk enkripsi lampiran dokumen sensitif.</p>
+            </div>
+            <span class="step-badge mono">Key ID: 0x9B4F81C2</span>
+          </div>
+
+          <div class="step-card">
+            <div>
+              <div class="step-num"><span>04</span></div>
+              <h4>Kirim Tiket & Kontak Darurat</h4>
+              <p>Ajukan tiket via formulir online atau hubungi hotline siaga 24/7 untuk eskalasi insiden kritis level 1 (layanan publik terhenti total).</p>
+            </div>
+            <span class="step-badge">24/7 Triage Siaga</span>
+          </div>
+        </div>
+
+        <div class="guide-card-footer">
+          <div class="emergency-call">
+            <span>Kondisi darurat: hubungi <strong class="mono">150-CSIRT / (021) 555-CSIRT</strong></span>
+          </div>
+          <div class="guide-actions">
+            <button type="button" class="btn-outline" id="downloadSopBtn"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Unduh ringkasan SOP (.txt)</button>
+            <button type="button" class="btn-primary open-incident-modal">Isi Formulir Laporan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: STANDARD SLA MATRIX -->
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mutu layanan</span>
+        <h2>Matriks target waktu respons</h2>
+        <p>Target respons awal dan penanganan lanjutan berdasarkan tingkat keparahan insiden.</p>
+      </div>
+
+      <div class="sla-card">
+        <div class="table-responsive">
+          <table class="sla-table">
+            <thead>
+              <tr>
+                <th>Tingkat kritikalitas</th>
+                <th>Dampak</th>
+                <th>Respons awal</th>
+                <th>Target penanggulangan</th>
+                <th>Saluran komunikasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="prio-badge p1">Kritis (P1)</span></td>
+                <td>Kelumpuhan total infrastruktur vital atau kebocoran data rahasia negara</td>
+                <td><strong class="mono" style="color:#B91C1C;">&lt; 15 Menit</strong></td>
+                <td><strong class="mono">&lt; 2 Jam</strong></td>
+                <td>Hotline 150-CSIRT, Secure VoIP, On-Site CIRT</td>
+              </tr>
+              <tr>
+                <td><span class="prio-badge p2"><i class="fa-solid fa-triangle-exclamation"></i> Tinggi (P2)</span></td>
+                <td>Gangguan operasional signifikan pada sistem publik utama tanpa eksfiltrasi data</td>
+                <td><strong class="mono" style="color:#C2410C;">&lt; 30 Menit</strong></td>
+                <td><strong class="mono">&lt; 6 Jam</strong></td>
+                <td>Portal Tiket, Hotline, Email CSIRT</td>
+              </tr>
+              <tr>
+                <td><span class="prio-badge p3">Sedang (P3)</span></td>
+                <td>Percobaan intrusi, anomali lalu lintas, atau temuan kerentanan berisiko sedang</td>
+                <td><strong class="mono">&lt; 2 Jam</strong></td>
+                <td><strong class="mono">&lt; 24 Jam</strong></td>
+                <td>Portal Tiket & Email CSIRT</td>
+              </tr>
+              <tr>
+                <td><span class="prio-badge p4">Rendah (P4)</span></td>
+                <td>Pertanyaan umum, konsultasi kepatuhan, atau permintaan jadwal pelatihan</td>
+                <td><strong class="mono">&lt; 8 Jam</strong></td>
+                <td><span class="mono">Sesuai Jadwal</span></td>
+                <td>Portal Tiket / Form Konsultasi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: LATEST UPDATE & MEDIA SOSIAL -->
+ <section id="latest-update" class="section" style="padding-top: 16px;">
+  <div class="container" style="display:flex; flex-direction:column; gap:40px;">
+
+    <!-- Latest Update (Gaya Berita & Direct ke Halaman Spesifik) -->
+    <div>
+      <div class="section-header">
+        <span class="section-tag">Berita &amp; Informasi Terkini</span>
+        <h2>Latest Update</h2>
+        <p>Kabar terbaru seputar operasional keamanan, peringatan ancaman siber, dan edukasi publik.</p>
+      </div>
+
+      <div class="service-grid-3">
+        <!-- Berita 1 -> Direct ke peringatan-siber.html -->
+        <article class="service-card" style="padding:0; overflow:hidden;">
+          <a href="peringatansiber.html" style="display:block; position:relative; aspect-ratio:16/9; background:#0F172A; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Berita peringatan kerentanan sistem dan jaringan" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <span class="mono" style="position:absolute; top:10px; left:10px; background:#DC2626; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px;">
+              BERITA SIBER
+            </span>
+          </a>
+          <div style="padding:18px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div class="mono" style="font-size:11px; color:#64748B; margin-bottom:6px;">25 Nov 2026 &bull; Tim Analisis Ancaman</div>
+              <h4>Imbauan Mitigasi Kerentanan RCE pada Gateway &amp; Akses SSH</h4>
+              <p>Administrator sistem diimbau segera memperbarui paket keamanan dan membatasi akses port manajemen jaringan.</p>
+            </div>
+            <div class="service-meta">
+              <span>Peringatan Siber</span>
+              <a href="peringatansiber.html"><strong>Baca Berita &rarr;</strong></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Berita 2 -> Direct ke edukasi-media.html -->
+        <article class="service-card" style="padding:0; overflow:hidden;">
+          <a href="edukas.html" style="display:block; position:relative; aspect-ratio:16/9; background:#0F172A; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Berita panduan keamanan akun dan edukasi digital" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <span class="mono" style="position:absolute; top:10px; left:10px; background:#0284C7; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px;">
+              EDUKASI
+            </span>
+          </a>
+          <div style="padding:18px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div class="mono" style="font-size:11px; color:#64748B; margin-bottom:6px;">22 Nov 2026 &bull; Literasi Keamanan</div>
+              <h4>Waspada Phishing Panel Domain &amp; Panduan Aktivasi 2FA</h4>
+              <p>Panduan praktis mengenali tautan palsu berkedok pembaruan domain serta mengamankan kredensial organisasi.</p>
+            </div>
+            <div class="service-meta">
+              <span>Edukasi Media</span>
+              <a href="edukasi.html"><strong>Baca Berita &rarr;</strong></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Berita 3 -> Direct ke wilayah-pantau.html -->
+        <article class="service-card" style="padding:0; overflow:hidden;">
+          <a href="edukasi.html" style="display:block; position:relative; aspect-ratio:16/9; background:#0F172A; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Berita pemantauan infrastruktur dan wilayah konstituen" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <span class="mono" style="position:absolute; top:10px; left:10px; background:#D97706; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px;">
+              PEMANTAUAN
+            </span>
+          </a>
+          <div style="padding:18px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div class="mono" style="font-size:11px; color:#64748B; margin-bottom:6px;">18 Nov 2026 &bull; Operasi Jaringan</div>
+              <h4>Perluasan Sensor Pemantauan &amp; Koordinasi Konstituen</h4>
+              <p>Pembaruan cakupan pemantauan anomali lalu lintas serta sinkronisasi pelaporan pada wilayah konstituen aktif.</p>
+            </div>
+            <div class="service-meta">
+              <span>Edukasi Media</span>
+              <a href="edukasi.html"><strong>Baca Berita &rarr;</strong></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Media Sosial (Satu Div Berisi 1 Video YouTube, 1 Video Instagram, 1 Gambar LinkedIn) -->
+    <div id="media-sosial-feed" class="form-card">
+      <span class="card-eyebrow">Kanal Resmi</span>
+      <h3>Media Sosial</h3>
+      <p>Cuplikan video dan publikasi gambar yang terhubung langsung ke kanal resmi kami.</p>
+
+      <div class="service-grid-3" style="margin-top:20px;">
+        <!-- 1. Satu Video YouTube -->
+        <div class="service-card" style="padding:0; overflow:hidden;">
+          <a href="https://www.youtube.com/@radnetdigital" target="_blank" rel="noopener noreferrer" style="display:block; position:relative; aspect-ratio:16/9; background:#0F172A; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" alt="Video YouTube tanggap insiden siber" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <span class="mono" style="position:absolute; top:10px; left:10px; background:#DC2626; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px;">
+              <i class="fa-brands fa-youtube"></i> YouTube &bull; Video
+            </span>
+          </a>
+          <div style="padding:18px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <h4>Briefing Respons Insiden &amp; Pemantauan Siber</h4>
+              <p>Ringkasan alur koordinasi dan penanganan insiden keamanan pada kanal video YouTube resmi.</p>
+            </div>
+            <div class="service-meta">
+              <span>Kanal YouTube</span>
+              <a href="https://www.youtube.com/@radnetdigital" target="_blank" rel="noopener noreferrer"><strong>Tonton Video &rarr;</strong></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Satu Video Instagram -->
+        <div class="service-card" style="padding:0; overflow:hidden;">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" style="display:block; position:relative; aspect-ratio:16/9; background:#0F172A; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Video Instagram edukasi keamanan siber" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <span class="mono" style="position:absolute; top:10px; left:10px; background:#DB2777; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px;">
+              <i class="fa-brands fa-instagram"></i> Instagram &bull; Video
+            </span>
+          </a>
+          <div style="padding:18px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <h4>Tips Singkat: Cegah Phishing &amp; Amankan Akun</h4>
+              <p>Konten video edukasi keamanan akun, domain, dan autentikasi dua faktor di Instagram resmi.</p>
+            </div>
+            <div class="service-meta">
+              <span>Kanal Instagram</span>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><strong>Lihat Video &rarr;</strong></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Satu Gambar LinkedIn -->
+        <div class="service-card" style="padding:0; overflow:hidden;">
+          <a href="https://www.linkedin.com/company/pt-radnet-digital-indonesia/" target="_blank" rel="noopener noreferrer" style="display:block; position:relative; aspect-ratio:16/9; background:#0F172A; overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Gambar publikasi LinkedIn keamanan infrastruktur" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <span class="mono" style="position:absolute; top:10px; left:10px; background:#0369A1; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px;">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn &bull; Gambar
+            </span>
+          </a>
+          <div style="padding:18px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <h4>Penguatan Ketahanan Infrastruktur &amp; Kolaborasi</h4>
+              <p>Publikasi gambar dan informasi kolaborasi keamanan siber pada halaman LinkedIn resmi.</p>
+            </div>
+            <div class="service-meta">
+              <span>Kanal LinkedIn</span>
+              <a href="https://www.linkedin.com/company/pt-radnet-digital-indonesia/" target="_blank" rel="noopener noreferrer"><strong>Buka di LinkedIn &rarr;</strong></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap" style="display:flex; align-items:center; gap:10px;">
+            <img src="img/radnet.png" alt="radneXt" class="brand-logo">
+            <div class="brand-text">
+              <strong style="display:block; font-size:18px; color:#ffffff; letter-spacing:0.5px;">CSIRT</strong>
+              <span style="display:block; font-size:11px; color:#CBD5E1;">Tim Tanggap Insiden Siber</span>
+            </div>
+          </div>
+          <p>CSIRT mengoordinasikan penanganan insiden siber dan perlindungan infrastruktur informasi vital secara sigap dan terukur.</p>
+          <div class="footer-contacts-meta" style="margin-top:12px; font-size:12px; color:#94A3B8; display:flex; flex-direction:column; gap:6px;">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i> <strong class="mono">150-CSIRT</strong> (24/7)</span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <strong>Kontak</strong>
+          <ul>
+            <li><a href="tel:15027478">Hotline 150-CSIRT</a></li>
+            <li><a href="mailto:cert@csirt.id">cert@csirt.id</a></li>
+            <li><a href="mailto:insiden@csirt.id">insiden@csirt.id</a></li>
+            <li><a href="beranda.html#konsultasi">Formulir konsultasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <strong>Tautan &amp; Regulasi</strong>
+          <ul>
+            <li><a href="profile.html">Profil CSIRT</a></li>
+            <li><a href="pantau.html">Wilayah pantau</a></li>
+            <li><a href="peringatansiber.html">Peringatan siber</a></li>
+            <li><a href="edukasi.html">Edukasi dan media</a></li>
+            <li><a href="profile.html#rfc2350">RFC 2350</a></li>
+            <li><a href="profile.html#regulasi">UU No. 27 Tahun 2022 tentang PDP</a></li>
+            <li><a href="profile.html#regulasi">Perpres No. 82 Tahun 2022 tentang IIK</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CSIRT. Hak cipta dilindungi.</span>
+        <span>Standar RFC 2350 &amp; koordinasi keamanan siber nasional.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LAPOR INSIDEN DARURAT -->
+  <div class="modal-backdrop" id="incidentModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:var(--red-alert);">Prosedur darurat TLP:AMBER/RED</span>
+          <h3 id="modalTitle" style="font-size:18px; color:var(--navy-primary);">Formulir pelaporan insiden siber</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup formulir">&times;</button>
+      </div>
+      <form id="incidentForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="pelapor">Instansi / organisasi pelapor *</label>
+          <input type="text" id="pelapor" required placeholder="Nama instansi atau pengelola IIV">
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="klasifikasiTlp">Klasifikasi TLP *</label>
+            <select id="klasifikasiTlp">
+              <option value="TLP:RED">TLP:RED (Sangat Rahasia)</option>
+              <option value="TLP:AMBER" selected>TLP:AMBER (Terbatas)</option>
+              <option value="TLP:GREEN">TLP:GREEN (Komunitas)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="kritikalitas">Tingkat kritikalitas *</label>
+            <select id="kritikalitas">
+              <option value="P1">Kritis (P1), sistem lumpuh</option>
+              <option value="P2">Tinggi (P2), gangguan utama</option>
+              <option value="P3">Sedang (P3), anomali atau intrusi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="jenisInsiden">Jenis insiden *</label>
+          <select id="jenisInsiden">
+            <option>Ransomware / enkripsi sistem</option>
+            <option>Kebocoran data</option>
+            <option>Web defacement / pengambilalihan akun</option>
+            <option>Serangan DDoS</option>
+            <option>Malware / APT</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="kronologi">Kronologi dan IP atau domain terdampak *</label>
+          <textarea id="kronologi" rows="3" required placeholder="Cantumkan waktu kejadian, IP atau URL terdampak, dan kontak PIC."></textarea>
+        </div>
+        <button type="submit" class="btn-emergency-full" style="margin-top:0;">
+          Kirim laporan insiden
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotif" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" style="color:#22C55E; font-size:18px;" aria-hidden="true"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Menghubungkan file JavaScript eksternal -->
+  <script src="js/beranda.js"></script>
+  <script src="js/navbar.js"></script>
+</body>
+</html>

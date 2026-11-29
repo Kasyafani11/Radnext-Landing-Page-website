@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wilayah Pantau & Sensor - RADNET-CSIRT Indonesia</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS Terpadu -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:15027478"><i class="fa-solid fa-phone-volume" style="color:#F87171;" aria-hidden="true"></i> Hotline: <strong class="mono">150-CSIRT</strong></a>
+        <a href="mailto:cert@csirt.id"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></a>
+      </div>
+      <div class="topbar-right">
+        <span class="mono pgp-tag">PGP: 0x9B4F81C2</span>
+        <span>|</span>
+        <span>ID / EN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="beranda.html" class="brand">
+        <img src="img/logo-radnext.png" alt="radneXt" width="376" height="200" class="brand-logo">
+        <div class="brand-text">
+          <strong>CSIRT INDONESIA</strong>
+          <span>TIM TANGGAP INSIDEN SIBER NASIONAL</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="profile.html">Profil</a></li>
+        <li><a href="beranda.html">Beranda</a></li>
+        <li><a href="pantau.html" class="active">Wilayah Pantau</a></li>
+        <li><a href="peringatansiber.html">Peringatan Siber</a></li>
+        <li><a href="edukasi.html">Edukasi & Media</a></li>
+        <li><a href="hubungikami.html">Hubungi Kami</a></li>
+        <li>
+          <button type="button" class="btn-lapor open-incident-modal">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Lapor insiden
+          </button>
+        </li>
+      </ul>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+  </header>
+
+  <!-- MAIN MONITOR WORKSPACE -->
+  <main>
+  <section class="monitor-section">
+    <div class="container">
+      <div class="monitor-board">
+        
+        <!-- KOLOM KIRI: PETA ADMINISTRASI KOTA SURABAYA -->
+        <div class="map-viewport" id="mapViewport">
+          <div class="map-hud-top">
+            <h1 class="sr-only">Peta wilayah pantau dan sensor</h1>
+            <div class="map-controls">
+              <button type="button" class="hud-btn" id="zoomInBtn" aria-label="Perbesar peta"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+              <button type="button" class="hud-btn" id="zoomOutBtn" aria-label="Perkecil peta"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+              <button type="button" class="hud-btn" id="resetViewBtn" aria-label="Kembalikan tampilan awal peta"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- Peta Surabaya (gambar) + titik router -->
+          <div class="canvas-holder" id="mapStage">
+            <img src="img/peta-surabaya.jpg" alt="Peta Kota Surabaya" id="mapImage" width="2576" height="1405" draggable="false">
+            <div class="marker-layer" id="markerLayer" aria-label="Titik sensor pada peta"></div>
+          </div>
+
+          <!-- Tooltip sensor yang dipilih -->
+          <div class="map-node-tooltip" id="nodeTooltip">
+            <div class="tooltip-head">
+              <strong id="ttName">Banyu Urip</strong>
+            </div>
+            <div class="tooltip-meta mono">
+              <span>Koordinat: <b id="ttCoord">-7.2654° S, 112.7182° E</b></span>
+              <span>Data latensi dan trafik tidak tersedia</span>
+            </div>
+          </div>
+
+          <!-- Legend & Instruksi Interaksi Bawah -->
+          <div class="map-hud-bottom">
+            <div class="legend-items mono">
+              <span><i class="dot-cyan" aria-hidden="true"></i> Titik sensor</span>
+              <span><i class="dot-amber" aria-hidden="true"></i> Titik dengan catatan</span>
+              <span><i class="dot-red" aria-hidden="true"></i> Titik utama</span>
+            </div>
+            <div class="hud-hint">
+              Gulir atau gunakan tombol zoom untuk mengubah tampilan peta. Klik titik sensor atau daftar di kanan untuk melihat koordinat.
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: PANEL WILAYAH PANTAU & SENSOR -->
+        <aside class="sensor-sidebar">
+          <div class="sidebar-header">
+            <h2>Wilayah pantau dan sensor</h2>
+          </div>
+
+          <!-- Banner Status Pusat -->
+          <div class="center-status-box">
+            <div class="csb-top">
+              <span class="live-tag">Status pemantauan: data tidak tersedia</span>
+              <span class="mono latency-pill">Latensi: data tidak tersedia</span>
+            </div>
+            <p>Titik koordinat operasional CSIRT RADNET.</p>
+            <div class="dos-meter">
+              <div class="dos-meter-label mono">
+                <span>Beban scrubbing DoS</span>
+                <span>Data tidak tersedia</span>
+              </div>
+              <div class="dos-bar-track"></div>
+            </div>
+          </div>
+
+          <!-- Daftar Titik Sensor (Scrollable & Interactive) -->
+          <div class="sensor-list" id="sensorList">
+            <button type="button" class="sensor-item active" data-node="0" data-coord="-7.2654° S, 112.7182° E" aria-current="true">
+              <span class="sensor-info">
+                <span class="sensor-tag mono">RESIDENT</span>
+                <span class="sensor-name">Banyu Urip</span>
+                <small class="mono">-7.2654° S, 112.7182° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item" data-node="1" data-coord="-7.2741° S, 112.7589° E">
+              <span class="sensor-info">
+                <span class="sensor-tag mono">RADNET OFFICE</span>
+                <span class="sensor-name">Karang Menur</span>
+                <small class="mono">-7.2741° S, 112.7589° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item warning" data-node="2" data-coord="-7.2689° S, 112.7421° E">
+              <span class="sensor-info">
+                <span class="sensor-tag warn mono">Waspada</span>
+                <span class="sensor-name">Panglima Sudirman</span>
+                <small class="mono">-7.2689° S, 112.7421° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item" data-node="3" data-coord="-7.2712° S, 112.7445° E">
+              <span class="sensor-info">
+                <span class="sensor-tag core mono">RADNET SERVER POINT</span>
+                <span class="sensor-name">Japfa RADNET SERVER POINT</span>
+                <small class="mono">-7.2712° S, 112.7445° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item" data-node="4" data-coord="-7.2591° S, 112.7378° E">
+              <span class="sensor-info">
+                <span class="sensor-tag mono">GOV-IIV</span>
+                <span class="sensor-name">Zona Khusus Pemerintahan</span>
+                <small class="mono">-7.2591° S, 112.7378° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item" data-node="5" data-coord="-7.2104° S, 112.7285° E">
+              <span class="sensor-info">
+                <span class="sensor-tag mono">EAST BACKBONE</span>
+                <span class="sensor-name">KTI Central Node</span>
+                <small class="mono">-7.2104° S, 112.7285° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item" data-node="6" data-coord="-7.2240° S, 112.7790° E">
+              <span class="sensor-info">
+                <span class="sensor-tag mono">SUBSEA CABLE</span>
+                <span class="sensor-name">Palapa Timur Endpoint</span>
+                <small class="mono">-7.2240° S, 112.7790° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item" data-node="7" data-coord="-8.6705° S, 115.2126° E">
+              <span class="sensor-info">
+                <span class="sensor-tag mono">Hospitality Backbone</span>
+                <span class="sensor-name">Denpasar (Bali)</span>
+                <small class="mono">-8.6705° S, 115.2126° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+
+            <button type="button" class="sensor-item" data-node="8" data-coord="-0.0263° S, 109.3425° E">
+              <span class="sensor-info">
+                <span class="sensor-tag mono">Perimeter Sensor Border</span>
+                <span class="sensor-name">Pontianak (Kalbar)</span>
+                <small class="mono">-0.0263° S, 109.3425° E</small>
+              </span>
+              <span class="sensor-ping mono">Data tidak tersedia</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+    <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap" style="display:flex; align-items:center; gap:10px;">
+            <img src="img/radnet.png" alt="radneXt" class="brand-logo">
+            <div class="brand-text">
+              <strong style="display:block; font-size:18px; color:#ffffff; letter-spacing:0.5px;">CSIRT</strong>
+              <span style="display:block; font-size:11px; color:#CBD5E1;">Tim Tanggap Insiden Siber</span>
+            </div>
+          </div>
+          <p>CSIRT mengoordinasikan penanganan insiden siber dan perlindungan infrastruktur informasi vital secara sigap dan terukur.</p>
+          <div class="footer-contacts-meta" style="margin-top:12px; font-size:12px; color:#94A3B8; display:flex; flex-direction:column; gap:6px;">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i> <strong class="mono">150-CSIRT</strong> (24/7)</span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <strong>Kontak</strong>
+          <ul>
+            <li><a href="tel:15027478">Hotline 150-CSIRT</a></li>
+            <li><a href="mailto:cert@csirt.id">cert@csirt.id</a></li>
+            <li><a href="mailto:insiden@csirt.id">insiden@csirt.id</a></li>
+            <li><a href="beranda.html#konsultasi">Formulir konsultasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <strong>Tautan &amp; Regulasi</strong>
+          <ul>
+            <li><a href="profile.html">Profil CSIRT</a></li>
+            <li><a href="pantau.html">Wilayah pantau</a></li>
+            <li><a href="peringatansiber.html">Peringatan siber</a></li>
+            <li><a href="edukasi.html">Edukasi dan media</a></li>
+            <li><a href="profile.html#rfc2350">RFC 2350</a></li>
+            <li><a href="profile.html#regulasi">UU No. 27 Tahun 2022 tentang PDP</a></li>
+            <li><a href="profile.html#regulasi">Perpres No. 82 Tahun 2022 tentang IIK</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CSIRT. Hak cipta dilindungi.</span>
+        <span>Standar RFC 2350 &amp; koordinasi keamanan siber nasional.</span>
+      </div>
+    </div>
+  </footer>
+  <!-- MODAL LAPOR INSIDEN -->
+  <div class="modal-backdrop" id="incidentModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="incidentFormTitle">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:var(--red-alert);">Prosedur darurat TLP:AMBER/RED</span>
+          <h3 id="incidentFormTitle" style="font-size:18px; color:var(--navy-primary);">Formulir pelaporan insiden siber</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup formulir">&times;</button>
+      </div>
+      <form id="incidentForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentInstansi">Instansi / wilayah sensor terdampak *</label>
+          <input type="text" id="incidentInstansi" required placeholder="Contoh: Surabaya Metro / BUMN">
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="incidentTlp">Klasifikasi TLP *</label>
+            <select id="incidentTlp">
+              <option value="TLP:RED">TLP:RED (Sangat Rahasia)</option>
+              <option value="TLP:AMBER" selected>TLP:AMBER (Terbatas)</option>
+              <option value="TLP:GREEN">TLP:GREEN (Komunitas)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="incidentKritikalitas">Tingkat kritikalitas *</label>
+            <select id="incidentKritikalitas">
+              <option value="P1">Kritis (P1), sistem lumpuh</option>
+              <option value="P2">Tinggi (P2), gangguan utama</option>
+              <option value="P3">Sedang (P3), anomali atau intrusi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentAnomali">Jenis anomali *</label>
+          <select id="incidentAnomali">
+            <option>Serangan DDoS volumetrik</option>
+            <option>Intrusi / malware</option>
+            <option>Kebocoran data</option>
+            <option>Web defacement</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="incidentKronologi">Kronologi dan IP / node terdampak *</label>
+          <textarea id="incidentKronologi" rows="3" required placeholder="Cantumkan IP/ASN, waktu kejadian, dan kontak PIC."></textarea>
+        </div>
+        <button type="submit" class="btn-emergency-full" style="margin-top:0;">
+          Kirim laporan insiden
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotif" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" style="color:#22C55E; font-size:18px;" aria-hidden="true"></i>
+    <span id="toastMessage">Notifikasi sistem</span>
+  </div>
+
+  <!-- JavaScript Khusus Wilayah Pantau -->
+  <script src="js/pantau.js"></script>
+  <script src="js/navbar.js"></script>
+
+  <!-- Modal lapor insiden: dikelola langsung di halaman ini -->
+  <script>
+  (function () {
+    var modal = document.getElementById('incidentModal');
+    var form = document.getElementById('incidentForm');
+    var toast = document.getElementById('toastNotif');
+    var toastMsg = document.getElementById('toastMessage');
+    var lastTrigger = null, timer;
+    if (!modal) return;
+
+    function showToast(msg) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 5000);
+    }
+    function openModal(trigger) {
+      lastTrigger = trigger || null;
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      var f = form && form.querySelector('input, select, textarea');
+      if (f) f.focus();
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+      if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+      lastTrigger = null;
+    }
+
+    // Fase capture: tombol dan form ditangani di sini agar tidak bentrok dengan script lain
+    document.addEventListener('click', function (e) {
+      var open = e.target.closest('.open-incident-modal');
+      if (open) { e.preventDefault(); e.stopImmediatePropagation(); openModal(open); return; }
+      if (e.target.closest('#closeModalBtn')) { e.stopImmediatePropagation(); closeModal(); return; }
+      if (e.target === modal) { closeModal(); }
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+      if (!modal.classList.contains('show')) return;
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key !== 'Tab') return;
+      var items = modal.querySelectorAll('button, input, select, textarea, a[href]');
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    document.addEventListener('submit', function (e) {
+      if (e.target !== form) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var subject = ('Lapor insiden ' + v('incidentTlp') + ' ' + v('incidentAnomali')).trim();
+      var body = [
+        'Instansi / wilayah sensor: ' + v('incidentInstansi'),
+        'Klasifikasi TLP: ' + v('incidentTlp'),
+        'Tingkat kritikalitas: ' + v('incidentKritikalitas'),
+        'Jenis anomali: ' + v('incidentAnomali'),
+        'Kronologi: ' + v('incidentKronologi')
+      ].join('\n');
+      window.location.href = 'mailto:csirt@rad.net.id?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      showToast('Aplikasi email dibuka untuk mengirim laporan ke csirt@rad.net.id.');
+      closeModal();
+    }, true);
+  })();
+  </script>
+</body>
+</html>

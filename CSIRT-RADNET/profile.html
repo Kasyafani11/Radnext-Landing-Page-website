@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil RADNET-CSIRT - PT Radnet Digital Indonesia</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS sesuai struktur folder css/style.css -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+     <!-- TOP NOTIFICATION BAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:15027478"><i class="fa-solid fa-phone-volume" style="color:#F87171;" aria-hidden="true"></i> 24/7 Hotline: <strong class="mono">150-CSIRT</strong></a>
+        <a href="mailto:cert@csirt.id"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></a>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="mono pgp-tag" id="copyPgp" title="Salin Key ID PGP">PGP: 0x9B4F81C2 <i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        <span>|</span>
+        <span class="mono">ID</span>
+      </div>
+    </div>
+  </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <a href="beranda.html" class="brand">
+          <img src="img/logo-radnext.png" alt="radneXt" class="brand-logo" width="376" height="200">
+          <div class="brand-text">
+            <strong>RADNET-CSIRT</strong>
+            <span>PT Radnet Digital Indonesia</span>
+          </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="profile.html" class="active">Profil</a></li>
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="pantau.html">Wilayah Pantau</a></li>
+          <li><a href="peringatansiber.html">Peringatan Siber</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Media</a></li>
+          <li><a href="hubungikami.html">Hubungi Kami</a></li>
+          <li>
+            <button type="button" class="btn-lapor open-incident-modal">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Lapor insiden
+            </button>
+          </li>
+        </ul>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+   <!-- Profile Perusahaan -->
+   <section id="profil-perusahaan" style="background:#FFFFFF;">
+    <!-- Banner Atas Biru Miring + Desain Grafis -->
+      <div style="position:relative; background:linear-gradient(120deg, #3B5BDB 0%, #4C6EF5 55%, #3B5BDB 100%); color:#FFFFFF; padding:64px 0 110px; overflow:hidden;">
+        <!-- Pola Titik Halus (Dot Grid) -->
+        <div aria-hidden="true" style="position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.18) 1.25px, transparent 1.25px); background-size:22px 22px; pointer-events:none; z-index:1;"></div>
+
+        <!-- Grafis Geometris & Garis Lengkung Dekoratif -->
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+          <circle cx="1160" cy="70" r="130" fill="#FFFFFF" fill-opacity="0.07"></circle>
+          <circle cx="1275" cy="145" r="78" fill="#FACC15" fill-opacity="0.14"></circle>
+          <circle cx="720" cy="42" r="56" fill="#FFFFFF" fill-opacity="0.06"></circle>
+          <path d="M-40,210 Q320,120 710,195 T1480,150" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"></path>
+          <path d="M880,255 Q1130,185 1470,220" fill="none" stroke="#FACC15" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="8 8"></path>
+        </svg>
+
+        <div class="container" style="position:relative; z-index:2; display:grid; grid-template-columns:minmax(0, 1.3fr) minmax(0, 0.7fr); gap:24px; align-items:center;">
+          <div>
+            <span class="mono" style="display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FDE047; margin-bottom:10px;">
+              Profil &amp; Ketahanan Siber
+            </span>
+            <h1 style="margin:0; font-size:clamp(30px, 4vw, 44px); font-weight:800; color:#FFFFFF; letter-spacing:-0.02em;">
+              Tentang Kami
+            </h1>
+            <p style="margin:10px 0 0; font-size:15px; color:rgba(255,255,255,0.9); max-width:540px; line-height:1.65;">
+              PT Radnet Digital Indonesia &amp; RADNET-CSIRT — Pusat pemantauan dan tanggap insiden siber 24/7.
+            </p>
+          </div>
+
+          <!-- Ilustrasi Ringkas di Sisi Kanan -->
+          <div style="display:flex; justify-content:flex-end;">
+            <div style="position:relative;">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                <div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Potongan Miring Putih di Bawah Banner -->
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; bottom:-1px; left:0; width:100%; height:72px; z-index:2; display:block;">
+          <polygon points="0,110 1440,25 1440,110" fill="#FFFFFF"></polygon>
+        </svg>
+      </div>
+
+      <!-- Konten 2 Kolom: Kiri Judul Besar, Kanan Narasi Profil -->
+      <div class="container" style="padding: 48px 0 36px;">
+        <div style="display:grid; grid-template-columns:minmax(0, 0.85fr) minmax(0, 1.35fr); gap:40px; align-items:start;">
+          <!-- Kolom Kiri -->
+          <div>
+            <span class="mono" style="display:block; font-size:11.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#D97706; margin-bottom:10px;">
+              SIAPAKAH KAMI?
+            </span>
+            <h2 style="margin:0; font-size:clamp(26px, 3vw, 36px); line-height:1.22; font-weight:800; color:#3B5BDB;">
+              Digital Solution Provider Pilihan Anda
+            </h2>
+          </div>
+
+          <!-- Kolom Kanan (Narasi Profil Perusahaan) -->
+          <div style="display:flex; flex-direction:column; gap:16px; font-size:15px; line-height:1.8; color:#475569;">
+            <p style="margin:0;">
+              <strong>PT Radnet Digital Indonesia</strong> adalah perusahaan yang bergerak pada bidang layanan solusi digital. Kami membantu organisasi, instansi, maupun kebutuhan bisnis dan operasional dengan menghadirkan layanan infrastruktur digital yang andal—mulai dari konektivitas internet, layanan cloud atau server, manajemen domain dan DNS, hingga layanan keamanan digital.
+            </p>
+            <p style="margin:0;">
+              Melalui <strong>RADNET-CSIRT</strong> yang didukung oleh <strong>SOC Surabaya</strong>, tim kami berperan dalam pemantauan keamanan jaringan, deteksi dini anomali, triase laporan insiden, serta koordinasi mitigasi dan pemulihan sistem agar layanan digital tetap berjalan aman dan berkesinambungan.
+            </p>
+            <p style="margin:0;">
+              Komitmen kami adalah memastikan pemanfaatan teknologi dan infrastruktur digital tidak hanya mendukung produktivitas, tetapi juga memiliki tingkat ketahanan keamanan siber yang terukur dan responsif terhadap berbagai potensi ancaman.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISI & MISI -->
+   
+    <section id="visi-misi" class="section" style="padding-top: 24px; padding-bottom: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Visi &amp; Misi RADNET-CSIRT</h2>
+          <p>Landasan operasional dan komitmen perlindungan keamanan siber bagi konstituen.</p>
+        </div>
+
+        <div class="grid-2" style="gap: 24px; align-items: stretch;">
+          <!-- Kartu Visi + Grafis Biru -->
+          <div class="form-card" style="position:relative; overflow:hidden; border-left: 4px solid #3B5BDB; background: linear-gradient(160deg, #FFFFFF 55%, #EFF6FF 100%);">
+            <!-- Grafis Dekoratif Biru -->
+            <svg viewBox="0 0 220 220" aria-hidden="true" style="position:absolute; right:-36px; bottom:-36px; width:175px; height:175px; pointer-events:none; opacity:0.9;">
+              <circle cx="145" cy="145" r="78" fill="#DBEAFE"></circle>
+              <circle cx="165" cy="165" r="46" fill="#3B5BDB" fill-opacity="0.14"></circle>
+              <path d="M25,185 Q95,120 195,155 L220,220 L0,220 Z" fill="#3B5BDB" fill-opacity="0.08"></path>
+            </svg>
+
+            <div style="position:relative; z-index:2;">
+              <span class="card-eyebrow" style="color:#3B5BDB;">VISI</span>
+              <h3 style="font-size:21px; margin-bottom:12px;">Menjadi Garda Terdepan Respons &amp; Ketahanan Siber yang Responsif dan Terpercaya</h3>
+              <p style="font-size:15px; line-height:1.75; color:#475569; margin:0;">
+                Mewujudkan ekosistem digital yang aman, tangguh, dan berkesinambungan bagi PT Radnet Digital Indonesia serta seluruh konstituen melalui deteksi dini, mitigasi insiden yang cepat, dan peningkatan kesadaran keamanan informasi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kartu Misi + Grafis Biru -->
+          <div class="form-card" style="position:relative; overflow:hidden; border-left: 4px solid #4C6EF5; background: linear-gradient(160deg, #FFFFFF 55%, #F0F9FF 100%);">
+            <!-- Grafis Dekoratif Biru -->
+            <svg viewBox="0 0 220 220" aria-hidden="true" style="position:absolute; right:-32px; top:-32px; width:165px; height:165px; pointer-events:none;">
+              <circle cx="155" cy="65" r="72" fill="#E0F2FE"></circle>
+              <circle cx="175" cy="45" r="38" fill="#3B5BDB" fill-opacity="0.12"></circle>
+              <path d="M90,0 L220,0 L220,125 Q150,80 90,0 Z" fill="#4C6EF5" fill-opacity="0.08"></path>
+            </svg>
+
+            <div style="position:relative; z-index:2;">
+              <span class="card-eyebrow" style="color:#3B5BDB;">MISI</span>
+              <h3 style="font-size:21px; margin-bottom:12px;">Komitmen Operasional Sehari-hari</h3>
+              <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; font-size:14.5px; line-height:1.65; color:#334155;">
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                  <i class="fa-solid fa-circle-check" style="color:#3B5BDB; margin-top:4px;" aria-hidden="true"></i>
+                  <span>Menjalankan pemantauan jaringan dan deteksi anomali 24/7 melalui SOC Surabaya.</span>
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                  <i class="fa-solid fa-circle-check" style="color:#3B5BDB; margin-top:4px;" aria-hidden="true"></i>
+                  <span>Melakukan triase, mitigasi serangan siber, analisis forensik, dan pemulihan sistem terdampak.</span>
+                </li>
+                <li style="display:flex; gap:10px; align-items:flex-start;">
+                  <i class="fa-solid fa-circle-check" style="color:#3B5BDB; margin-top:4px;" aria-hidden="true"></i>
+                  <span>Menyebarkan peringatan dini kerentanan, intelijen ancaman, serta edukasi keamanan bagi konstituen.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION TIM (FOTO ORANG + GRAFIS BIRU SENADA) -->
+ <section id="tim-csirt" class="section" style="padding-top: 24px;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Tim RADNET-CSIRT</h2>
+    </div>
+
+    <div class="service-grid-3">
+      <!-- 1 -->
+      <article class="service-card team-name-card" tabindex="0" style="position:relative; min-height:265px; padding:28px 20px; border-radius:20px; overflow:hidden; border-bottom:3px solid #3B5BDB; background:linear-gradient(165deg, #FFFFFF 45%, #EFF6FF 100%); display:flex; align-items:center; justify-content:center;">
+        <!-- Grafis Geometris Biru -->
+        <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+          <circle cx="205" cy="35" r="56" fill="#3B5BDB" fill-opacity="0.09"></circle>
+          <circle cx="28" cy="212" r="64" fill="#4C6EF5" fill-opacity="0.08"></circle>
+          <path d="M0,190 Q80,155 155,195 T240,180 L240,240 L0,240 Z" fill="#3B5BDB" fill-opacity="0.07"></path>
+        </svg>
+
+        <!-- Background Logo radnet.png -->
+        <img src="img/radnet.png" alt="" aria-hidden="true" class="team-card-bg-logo" style="position:absolute; inset:50% auto auto 50%; transform:translate(-50%, -50%) rotate(-10deg); width:80%; max-width:250px; height:auto; object-fit:contain; opacity:0.5; pointer-events:none; z-index:0;">
+
+        <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <!-- Ring Luar + Circle Foto -->
+          <div style="padding:5px; border-radius:50%; border:2px dashed rgba(59, 91, 219, 0.35); background:rgba(255,255,255,0.6);">
+            <div class="team-avatar-circle" style="width:120px; height:120px; border-radius:50%; overflow:hidden; border:4px solid #FFFFFF; box-shadow:0 10px 24px rgba(59, 91, 219, 0.22); background:#DBEAFE;">
+              <img src="img/photo_2026-11-26_19-37-25.jpg" alt="Cahyo Darujati" style="width:100%; height:100%; object-fit:cover; object-position:top; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#3B5BDB,#1E3A8A); color:#FFFFFF; font-weight:800; font-size:24px;" class="mono">
+                CD
+              </div>
+            </div>
+          </div>
+          <h4 class="team-member-name" style="margin:14px 0 0; font-size:17px; font-weight:800; color:#0F172A;">Cahyo Darujati</h4>
+          <span class="mono" style="margin-top:6px; display:inline-block; width:36px; height:3px; border-radius:999px; background:#3B5BDB;"></span>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="service-card team-name-card" tabindex="0" style="position:relative; min-height:265px; padding:28px 20px; border-radius:20px; overflow:hidden; border-bottom:3px solid #4C6EF5; background:linear-gradient(165deg, #FFFFFF 45%, #F0F9FF 100%); display:flex; align-items:center; justify-content:center;">
+        <!-- Grafis Geometris Biru -->
+        <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+          <circle cx="205" cy="35" r="56" fill="#4C6EF5" fill-opacity="0.09"></circle>
+          <circle cx="28" cy="212" r="64" fill="#0284C7" fill-opacity="0.08"></circle>
+          <path d="M0,190 Q80,155 155,195 T240,180 L240,240 L0,240 Z" fill="#4C6EF5" fill-opacity="0.07"></path>
+        </svg>
+
+        <!-- Background Logo radnet.png -->
+        <img src="img/radnet.png" alt="" aria-hidden="true" class="team-card-bg-logo" style="position:absolute; inset:50% auto auto 50%; transform:translate(-50%, -50%) rotate(-10deg); width:80%; max-width:250px; height:auto; object-fit:contain; opacity:0.5; pointer-events:none; z-index:0;">
+
+        <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <!-- Ring Luar + Circle Foto -->
+          <div style="padding:5px; border-radius:50%; border:2px dashed rgba(76, 110, 245, 0.35); background:rgba(255,255,255,0.6);">
+            <div class="team-avatar-circle" style="width:120px; height:120px; border-radius:50%; overflow:hidden; border:4px solid #FFFFFF; box-shadow:0 10px 24px rgba(76, 110, 245, 0.22); background:#E0F2FE;">
+              <img src="img/photo_2026-11-26_19-37-22.jpg" alt="Novi Mustar Prihadi" style="width:100%; height:100%; object-fit:cover; object-position:top; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#4C6EF5,#1D4ED8); color:#FFFFFF; font-weight:800; font-size:24px;" class="mono">
+                NM
+              </div>
+            </div>
+          </div>
+          <h4 class="team-member-name" style="margin:14px 0 0; font-size:17px; font-weight:800; color:#0F172A;">Novi Mustar Prihadi</h4>
+          <span class="mono" style="margin-top:6px; display:inline-block; width:36px; height:3px; border-radius:999px; background:#4C6EF5;"></span>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="service-card team-name-card" tabindex="0" style="position:relative; min-height:265px; padding:28px 20px; border-radius:20px; overflow:hidden; border-bottom:3px solid #2563EB; background:linear-gradient(165deg, #FFFFFF 45%, #EFF6FF 100%); display:flex; align-items:center; justify-content:center;">
+        <!-- Grafis Geometris Biru -->
+        <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+          <circle cx="205" cy="35" r="56" fill="#2563EB" fill-opacity="0.09"></circle>
+          <circle cx="28" cy="212" r="64" fill="#3B5BDB" fill-opacity="0.08"></circle>
+          <path d="M0,190 Q80,155 155,195 T240,180 L240,240 L0,240 Z" fill="#2563EB" fill-opacity="0.07"></path>
+        </svg>
+
+        <!-- Background Logo radnet.png -->
+        <img src="img/radnet.png" alt="" aria-hidden="true" class="team-card-bg-logo" style="position:absolute; inset:50% auto auto 50%; transform:translate(-50%, -50%) rotate(-10deg); width:80%; max-width:250px; height:auto; object-fit:contain; opacity:0.5; pointer-events:none; z-index:0;">
+
+        <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <!-- Ring Luar + Circle Foto -->
+          <div style="padding:5px; border-radius:50%; border:2px dashed rgba(37, 99, 235, 0.35); background:rgba(255,255,255,0.6);">
+            <div class="team-avatar-circle" style="width:120px; height:120px; border-radius:50%; overflow:hidden; border:4px solid #FFFFFF; box-shadow:0 10px 24px rgba(37, 99, 235, 0.22); background:#E0F2FE;">
+              <img src="img/photo_2026-11-26_19-37-19.jpg" alt="Dika Antoni Putra" style="width:100%; height:100%; object-fit:cover; object-position:top; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#2563EB,#0F172A); color:#FFFFFF; font-weight:800; font-size:24px;" class="mono">
+                DA
+              </div>
+            </div>
+          </div>
+          <h4 class="team-member-name" style="margin:14px 0 0; font-size:17px; font-weight:800; color:#0F172A;">Dika Antoni Putra</h4>
+          <span class="mono" style="margin-top:6px; display:inline-block; width:36px; height:3px; border-radius:999px; background:#2563EB;"></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+ <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap" style="display:flex; align-items:center; gap:10px;">
+            <img src="img/radnet.png" alt="radneXt" class="brand-logo">
+            <div class="brand-text">
+              <strong style="display:block; font-size:18px; color:#ffffff; letter-spacing:0.5px;">CSIRT</strong>
+              <span style="display:block; font-size:11px; color:#CBD5E1;">Tim Tanggap Insiden Siber</span>
+            </div>
+          </div>
+          <p>CSIRT mengoordinasikan penanganan insiden siber dan perlindungan infrastruktur informasi vital secara sigap dan terukur.</p>
+          <div class="footer-contacts-meta" style="margin-top:12px; font-size:12px; color:#94A3B8; display:flex; flex-direction:column; gap:6px;">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i> <strong class="mono">150-CSIRT</strong> (24/7)</span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <strong>Kontak</strong>
+          <ul>
+            <li><a href="tel:15027478">Hotline 150-CSIRT</a></li>
+            <li><a href="mailto:cert@csirt.id">cert@csirt.id</a></li>
+            <li><a href="mailto:insiden@csirt.id">insiden@csirt.id</a></li>
+            <li><a href="beranda.html#konsultasi">Formulir konsultasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <strong>Tautan &amp; Regulasi</strong>
+          <ul>
+            <li><a href="profile.html">Profil CSIRT</a></li>
+            <li><a href="pantau.html">Wilayah pantau</a></li>
+            <li><a href="peringatansiber.html">Peringatan siber</a></li>
+            <li><a href="edukasi.html">Edukasi dan media</a></li>
+            <li><a href="profile.html#rfc2350">RFC 2350</a></li>
+            <li><a href="profile.html#regulasi">UU No. 27 Tahun 2022 tentang PDP</a></li>
+            <li><a href="profile.html#regulasi">Perpres No. 82 Tahun 2022 tentang IIK</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CSIRT. Hak cipta dilindungi.</span>
+        <span>Standar RFC 2350 &amp; koordinasi keamanan siber nasional.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LAPOR INSIDEN -->
+  <div class="modal-backdrop" id="incidentModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="incidentModalTitle">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:var(--red-alert);">Prosedur darurat TLP:AMBER/RED</span>
+          <h3 id="incidentModalTitle" style="font-size:18px; color:var(--navy-primary);">Formulir pelaporan insiden siber</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup formulir">&times;</button>
+      </div>
+      <form id="incidentForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="instansi">Instansi / organisasi pelapor *</label>
+          <input type="text" id="instansi" required placeholder="Nama instansi atau pengelola IIV">
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="tlp">Klasifikasi TLP *</label>
+            <select id="tlp">
+              <option value="TLP:RED">TLP:RED (Sangat Rahasia)</option>
+              <option value="TLP:AMBER" selected>TLP:AMBER (Terbatas)</option>
+              <option value="TLP:GREEN">TLP:GREEN (Komunitas)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="kritikalitas">Tingkat kritikalitas *</label>
+            <select id="kritikalitas">
+              <option value="P1">Kritis (P1), sistem lumpuh</option>
+              <option value="P2">Tinggi (P2), gangguan utama</option>
+              <option value="P3">Sedang (P3), anomali atau intrusi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="jenis">Jenis insiden *</label>
+          <select id="jenis">
+            <option>Ransomware / enkripsi sistem</option>
+            <option>Kebocoran data</option>
+            <option>Web defacement / pengambilalihan akun</option>
+            <option>Serangan DDoS</option>
+            <option>Malware / APT</option>
+            <option>Eksploitasi kerentanan / RCE</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="kronologi">Kronologi dan IP atau domain terdampak *</label>
+          <textarea id="kronologi" rows="3" required placeholder="Cantumkan waktu kejadian, IP atau URL terdampak, dan kontak PIC."></textarea>
+        </div>
+        <button type="submit" class="btn-emergency-full" style="margin-top:0;">
+          Kirim laporan insiden
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotif" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" style="color:#22C55E; font-size:18px;" aria-hidden="true"></i>
+    <span id="toastMessage">Notifikasi sistem</span>
+  </div>
+
+  <script src="js/profile.js"></script>
+  <script src="js/navbar.js"></script>
+</body>
+</html>

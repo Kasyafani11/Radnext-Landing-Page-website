@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peringatan Siber - RADNET-CSIRT Indonesia</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS Terpadu -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+   <!-- TOP NOTIFICATION BAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:15027478"><i class="fa-solid fa-phone-volume" style="color:#F87171;"></i> 24/7 Hotline: <strong class="mono">150-CSIRT</strong></a>
+        <a href="mailto:cert@csirt.id"><i class="fa-solid fa-envelope"></i> <span class="mono">cert@csirt.id</span></a>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="mono pgp-tag" id="copyPgp" title="Salin Key ID PGP">PGP: 0x9B4F81C2 <i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        <span>|</span>
+        <span class="mono">ID</span>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <a href="beranda.html" class="brand">
+          <img src="img/logo-radnext.png" alt="radneXt" class="brand-logo" width="376" height="200">
+          <div class="brand-text">
+            <strong>CSIRT Indonesia</strong>
+            <span>Tim tanggap insiden siber nasional</span>
+          </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="profile.html">Profil</a></li>
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="pantau.html">Wilayah Pantau</a></li>
+          <li><a href="peringatansiber.html" class="active">Peringatan Siber</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Media</a></li>
+          <li><a href="hubungikami.html">Hubungi Kami</a></li>
+          <li>
+            <button type="button" class="btn-lapor open-incident-modal">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Lapor insiden
+            </button>
+          </li>
+        </ul>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- BANNER BERGRAFIS: PUSAT PERINGATAN & BERITA SIBER -->
+    <section class="pt-0" style="background:#FFFFFF; margin-bottom:24px;">
+      <div style="position:relative; background:linear-gradient(120deg, #3B5BDB 0%, #4C6EF5 55%, #2563EB 100%); color:#FFFFFF; padding:44px 0 82px; overflow:hidden;">
+        <div aria-hidden="true" style="position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.18) 1.2px, transparent 1.2px); background-size:22px 22px; pointer-events:none; z-index:1;"></div>
+        <svg viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+          <circle cx="1180" cy="65" r="110" fill="#FFFFFF" fill-opacity="0.07"></circle>
+          <circle cx="1285" cy="130" r="64" fill="#FACC15" fill-opacity="0.14"></circle>
+          <path d="M-30,185 Q340,115 740,180 T1470,140" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"></path>
+        </svg>
+
+        <div class="container" style="position:relative; z-index:2; display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 0.65fr); gap:20px; align-items:center;">
+          <div>
+            <span class="mono" style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FDE047; margin-bottom:8px;">
+              Berita, Peringatan &amp; Mitigasi Siber
+            </span>
+            <h1 style="margin:0; font-size:clamp(26px, 3.4vw, 36px); font-weight:800; color:#FFFFFF; letter-spacing:-0.02em;">
+              Pusat Informasi &amp; Peringatan Siber
+            </h1>
+            <p style="margin:8px 0 0; font-size:14.5px; color:rgba(255,255,255,0.92); max-width:560px; line-height:1.6;">
+              Berita serangan siber terkini, pemberitahuan ancaman seperti PHP2Shell, serta panduan mitigasi yang ringkas dan aplikatif.
+            </p>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <div style="">
+              <div style="display:flex; align-items:center; gap:10px;">
+               
+                </span>
+                <div>
+                 
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; bottom:-1px; left:0; width:100%; height:62px; z-index:2; display:block;">
+          <polygon points="0,110 1440,25 1440,110" fill="#FFFFFF"></polygon>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 1: BERITA SERANGAN SIBER TERKINI (GAMBAR UNSPLASH + GRAFIS BIRU) -->
+    <section id="berita-serangan-siber" class="section pt-0">
+      <div class="container">
+        <div class="advisory-directory-card" style="position:relative; overflow:hidden; padding:24px;">
+          <svg viewBox="0 0 220 220" aria-hidden="true" style="position:absolute; right:-36px; top:-36px; width:165px; height:165px; pointer-events:none; z-index:0;">
+            <circle cx="155" cy="65" r="75" fill="#3B5BDB" fill-opacity="0.08"></circle>
+            <circle cx="175" cy="45" r="40" fill="#4C6EF5" fill-opacity="0.11"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                  <span class="mono" style="font-size:10.5px; font-weight:800; color:#FFFFFF; background:#2563EB; padding:3px 9px; border-radius:999px;">
+                    BERITA SERANGAN SIBER
+                  </span>
+                  <span class="mono" style="font-size:11px; color:#3B5BDB; font-weight:700;">26 Nov 2026</span>
+                </div>
+                <h2 style="margin:0; font-size:22px; color:#0F172A;">Kabar &amp; Tren Serangan Siber</h2>
+                <p style="margin:4px 0 0; font-size:13.5px; color:#475569;">Ringkasan berita ancaman siber yang perlu diwaspadai tim teknis dan pengguna.</p>
+              </div>
+            </div>
+
+            <div class="service-grid-3" style="gap:16px;">
+              <!-- Berita 1 -->
+              <a href="#buletin-php2shell" class="service-card" style="position:relative; overflow:hidden; padding:0; text-decoration:none; color:inherit; border-bottom:3px solid #3B5BDB; background:linear-gradient(165deg, #FFFFFF 55%, #EFF6FF 100%); display:flex; flex-direction:column;">
+                <div style="height:125px; background:#0F172A; position:relative; overflow:hidden;">
+                  <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=640&q=75" alt="Berita serangan web shell dan celah eksekusi skrip PHP" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1E3A8A,#3B5BDB); color:#FFFFFF;">
+                    <i class="fa-solid fa-code" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                  <span class="mono" style="position:absolute; top:10px; left:10px; background:#DC2626; color:#FFFFFF; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;">
+                    WEB SHELL &bull; PHP2SHELL
+                  </span>
+                </div>
+
+                <div style="padding:14px 16px 16px; display:flex; flex-direction:column; justify-content:space-between; flex:1; gap:8px;">
+                  <div>
+                    <h3 style="margin:0 0 6px; font-size:15.5px; line-height:1.38; color:#0F172A;">
+                      Penyisipan Web Shell Lewat Celah Upload PHP Masih Menjadi Target
+                    </h3>
+                    <p style="margin:0; font-size:13px; line-height:1.55; color:#475569;">
+                      Penyerang mengincar form unggahan dan eksekusi skrip untuk menanamkan backdoor di folder aplikasi web.
+                    </p>
+                  </div>
+                  <span class="mono" style="font-size:11.5px; font-weight:700; color:#2563EB;">Lihat pemberitahuan &amp; mitigasi &rarr;</span>
+                </div>
+              </a>
+
+              <!-- Berita 2 -->
+              <a href="#buletin-ddos" class="service-card" style="position:relative; overflow:hidden; padding:0; text-decoration:none; color:inherit; border-bottom:3px solid #4C6EF5; background:linear-gradient(165deg, #FFFFFF 55%, #F0F9FF 100%); display:flex; flex-direction:column;">
+                <div style="height:125px; background:#0F172A; position:relative; overflow:hidden;">
+                  <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=640&q=75" alt="Berita lonjakan trafik jaringan DDoS dan serangan brute force" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1D4ED8,#4C6EF5); color:#FFFFFF;">
+                    <i class="fa-solid fa-server" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                  <span class="mono" style="position:absolute; top:10px; left:10px; background:#D97706; color:#FFFFFF; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;">
+                    DDoS &amp; BRUTE FORCE
+                  </span>
+                </div>
+
+                <div style="padding:14px 16px 16px; display:flex; flex-direction:column; justify-content:space-between; flex:1; gap:8px;">
+                  <div>
+                    <h3 style="margin:0 0 6px; font-size:15.5px; line-height:1.38; color:#0F172A;">
+                      Lonjakan Request Anomali &amp; Tebak Sandi Menguji Ketersediaan Layanan
+                    </h3>
+                    <p style="margin:0; font-size:13px; line-height:1.55; color:#475569;">
+                      Trafik berlebih dan percobaan login berulang terpantau menekan performa server serta panel autentikasi.
+                    </p>
+                  </div>
+                  <span class="mono" style="font-size:11.5px; font-weight:700; color:#2563EB;">Lihat pemberitahuan &amp; mitigasi &rarr;</span>
+                </div>
+              </a>
+
+              <!-- Berita 3 -->
+              <a href="#buletin-phishing" class="service-card" style="position:relative; overflow:hidden; padding:0; text-decoration:none; color:inherit; border-bottom:3px solid #2563EB; background:linear-gradient(165deg, #FFFFFF 55%, #EFF6FF 100%); display:flex; flex-direction:column;">
+                <div style="height:125px; background:#0F172A; position:relative; overflow:hidden;">
+                  <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=640&q=75" alt="Berita serangan phishing kredensial dan keamanan akun domain" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#0F172A,#2563EB); color:#FFFFFF;">
+                    <i class="fa-solid fa-shield-halved" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                  <span class="mono" style="position:absolute; top:10px; left:10px; background:#0284C7; color:#FFFFFF; font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;">
+                    PHISHING &amp; DNS
+                  </span>
+                </div>
+
+                <div style="padding:14px 16px 16px; display:flex; flex-direction:column; justify-content:space-between; flex:1; gap:8px;">
+                  <div>
+                    <h3 style="margin:0 0 6px; font-size:15.5px; line-height:1.38; color:#0F172A;">
+                      Halaman Tiruan &amp; Pesan Palsu Incar Kredensial Admin dan Domain
+                    </h3>
+                    <p style="margin:0; font-size:13px; line-height:1.55; color:#475569;">
+                      Modusnya meniru notifikasi sistem atau pembaruan akun untuk mencuri kredensial login maupun akses DNS.
+                    </p>
+                  </div>
+                  <span class="mono" style="font-size:11.5px; font-weight:700; color:#2563EB;">Lihat pemberitahuan &amp; mitigasi &rarr;</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PEMBERITAHUAN SERANGAN SIBER & MITIGASINYA (KARTU RINGKAS + GAMBAR UNSPLASH) -->
+    <section id="pemberitahuan-serangan" class="section pt-0">
+      <div class="container">
+        <div class="advisory-directory-card" style="position:relative; overflow:hidden; padding:24px;">
+          <svg viewBox="0 0 200 200" aria-hidden="true" style="position:absolute; right:-36px; bottom:-36px; width:155px; height:155px; pointer-events:none; z-index:0;">
+            <circle cx="140" cy="140" r="68" fill="#3B5BDB" fill-opacity="0.08"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="directory-header" style="margin-bottom:16px;">
+              <div>
+                <span class="section-tag" style="display:inline-block; margin-bottom:4px;">Pemberitahuan &amp; Mitigasi</span>
+                <h2 style="margin:0; font-size:22px; color:#0F172A;">Pemberitahuan Serangan Siber &amp; Mitigasinya</h2>
+                <p style="margin:4px 0 0; font-size:13.5px; color:#475569;">Buletin ringkas berisi uraian serangan beserta langkah mitigasi teknis.</p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+
+              <!-- Buletin 1: PHP2Shell -->
+              <article id="buletin-php2shell" class="form-card" style="position:relative; padding:14px; overflow:hidden; border-left:4px solid #3B5BDB; background:linear-gradient(155deg, #FFFFFF 60%, #EFF6FF 100%);">
+                <svg viewBox="0 0 180 120" aria-hidden="true" style="position:absolute; right:-20px; bottom:-20px; width:120px; height:90px; pointer-events:none; z-index:0;">
+                  <circle cx="130" cy="85" r="46" fill="#3B5BDB" fill-opacity="0.09"></circle>
+                </svg>
+
+                <div style="position:relative; z-index:1; display:grid; grid-template-columns:210px minmax(0, 1fr); gap:16px; align-items:center;">
+                  <div style="height:142px; border-radius:12px; overflow:hidden; background:#0F172A; border:1px solid #DBEAFE;">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=640&q=75" alt="Ilustrasi serangan PHP2Shell dan analisis eksekusi kode pada server" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; gap:4px; background:linear-gradient(135deg,#1E3A8A,#3B5BDB); color:#FFFFFF;">
+                      <i class="fa-solid fa-terminal" style="font-size:20px;" aria-hidden="true"></i>
+                      <span class="mono" style="font-size:11px; font-weight:700;">PHP2SHELL</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                      <span class="mono" style="font-size:10.5px; font-weight:700; color:#DC2626; background:#FEF2F2; border:1px solid #FECACA; padding:2px 8px; border-radius:999px;">
+                        KRITIS &bull; PHP2SHELL / WEB SHELL
+                      </span>
+                      <button type="button" class="btn-lapor open-incident-modal" style="padding:5px 10px; font-size:11.5px;">
+                        Lapor Insiden
+                      </button>
+                    </div>
+
+                    <h3 style="margin:0 0 5px; font-size:16.5px; color:#0F172A;">Serangan PHP2Shell &amp; Penyisipan Web Shell</h3>
+                    <p style="margin:0 0 8px; font-size:13px; line-height:1.5; color:#475569;">
+                      Eksploitasi celah unggahan atau eksekusi PHP untuk menanamkan <em>web shell</em> dan menjalankan perintah jarak jauh pada server.
+                    </p>
+                    <p style="margin:0; font-size:12.5px; line-height:1.5; color:#1E293B; background:rgba(255,255,255,0.88); padding:8px 12px; border-radius:8px; border:1px solid #DBEAFE;">
+                      <strong>Mitigasi:</strong> Hapus file PHP/skrip mencurigakan di direktori <span class="mono">upload/</span>, nonaktifkan eksekusi PHP di folder unggahan, batasi fungsi <span class="mono">exec/shell_exec/system</span>, dan perketat validasi ekstensi serta isi file.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Buletin 2: DDoS & Brute Force -->
+              <article id="buletin-ddos" class="form-card" style="position:relative; padding:14px; overflow:hidden; border-left:4px solid #4C6EF5; background:linear-gradient(155deg, #FFFFFF 60%, #F0F9FF 100%);">
+                <svg viewBox="0 0 180 120" aria-hidden="true" style="position:absolute; right:-20px; bottom:-20px; width:120px; height:90px; pointer-events:none; z-index:0;">
+                  <circle cx="130" cy="85" r="46" fill="#4C6EF5" fill-opacity="0.09"></circle>
+                </svg>
+
+                <div style="position:relative; z-index:1; display:grid; grid-template-columns:210px minmax(0, 1fr); gap:16px; align-items:center;">
+                  <div style="height:142px; border-radius:12px; overflow:hidden; background:#0F172A; border:1px solid #DBEAFE;">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=640&q=75" alt="Ilustrasi pemantauan jaringan dan mitigasi serangan DDoS" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; gap:4px; background:linear-gradient(135deg,#1D4ED8,#4C6EF5); color:#FFFFFF;">
+                      <i class="fa-solid fa-network-wired" style="font-size:20px;" aria-hidden="true"></i>
+                      <span class="mono" style="font-size:11px; font-weight:700;">DDoS &amp; BRUTE FORCE</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                      <span class="mono" style="font-size:10.5px; font-weight:700; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A; padding:2px 8px; border-radius:999px;">
+                        TINGGI &bull; DDoS &amp; BRUTE FORCE
+                      </span>
+                      <button type="button" class="btn-lapor open-incident-modal" style="padding:5px 10px; font-size:11.5px;">
+                        Lapor Insiden
+                      </button>
+                    </div>
+
+                    <h3 style="margin:0 0 5px; font-size:16.5px; color:#0F172A;">Lonjakan Trafik Anomali &amp; Percobaan Login Berulang</h3>
+                    <p style="margin:0 0 8px; font-size:13px; line-height:1.5; color:#475569;">
+                      Banjir permintaan jaringan/HTTP dan percobaan <em>brute-force</em> pada port layanan atau halaman login berisiko mengganggu ketersediaan sistem.
+                    </p>
+                    <p style="margin:0; font-size:12.5px; line-height:1.5; color:#1E293B; background:rgba(255,255,255,0.88); padding:8px 12px; border-radius:8px; border:1px solid #DBEAFE;">
+                      <strong>Mitigasi:</strong> Aktifkan <em>rate limiting</em>, aturan WAF/firewall, blokir IP penyerang, batasi akses SSH/admin ke IP terpercaya, dan gunakan 2FA/MFA.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Buletin 3: Phishing & DNS -->
+              <article id="buletin-phishing" class="form-card" style="position:relative; padding:14px; overflow:hidden; border-left:4px solid #2563EB; background:linear-gradient(155deg, #FFFFFF 60%, #EFF6FF 100%);">
+                <svg viewBox="0 0 180 120" aria-hidden="true" style="position:absolute; right:-20px; bottom:-20px; width:120px; height:90px; pointer-events:none; z-index:0;">
+                  <circle cx="130" cy="85" r="46" fill="#2563EB" fill-opacity="0.09"></circle>
+                </svg>
+
+                <div style="position:relative; z-index:1; display:grid; grid-template-columns:210px minmax(0, 1fr); gap:16px; align-items:center;">
+                  <div style="height:142px; border-radius:12px; overflow:hidden; background:#0F172A; border:1px solid #DBEAFE;">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=640&q=75" alt="Ilustrasi perlindungan phishing, kredensial, dan keamanan domain" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; gap:4px; background:linear-gradient(135deg,#0F172A,#2563EB); color:#FFFFFF;">
+                      <i class="fa-solid fa-fish-fins" style="font-size:20px;" aria-hidden="true"></i>
+                      <span class="mono" style="font-size:11px; font-weight:700;">PHISHING &amp; DNS</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                      <span class="mono" style="font-size:10.5px; font-weight:700; color:#0369A1; background:#F0F9FF; border:1px solid #BAE6FD; padding:2px 8px; border-radius:999px;">
+                        SEDANG-TINGGI &bull; PHISHING &amp; DNS
+                      </span>
+                      <button type="button" class="btn-lapor open-incident-modal" style="padding:5px 10px; font-size:11.5px;">
+                        Lapor Insiden
+                      </button>
+                    </div>
+
+                    <h3 style="margin:0 0 5px; font-size:16.5px; color:#0F172A;">Phishing Kredensial, Email Palsu &amp; Keamanan DNS</h3>
+                    <p style="margin:0 0 8px; font-size:13px; line-height:1.5; color:#475569;">
+                      Tautan atau pesan tiruan mengincar kredensial akun, panel domain, atau perubahan record DNS yang tidak sah.
+                    </p>
+                    <p style="margin:0; font-size:12.5px; line-height:1.5; color:#1E293B; background:rgba(255,255,255,0.88); padding:8px 12px; border-radius:8px; border:1px solid #DBEAFE;">
+                      <strong>Mitigasi:</strong> Verifikasi URL resmi sebelum login, aktifkan 2FA, ganti kredensial bila terindikasi bocor, dan periksa catatan SPF, DKIM, serta DMARC.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap" style="display:flex; align-items:center; gap:10px;">
+            <img src="img/radnet.png" alt="radneXt" class="brand-logo">
+            <div class="brand-text">
+              <strong style="display:block; font-size:18px; color:#ffffff; letter-spacing:0.5px;">CSIRT</strong>
+              <span style="display:block; font-size:11px; color:#CBD5E1;">Tim Tanggap Insiden Siber</span>
+            </div>
+          </div>
+          <p>CSIRT mengoordinasikan penanganan insiden siber dan perlindungan infrastruktur informasi vital secara sigap dan terukur.</p>
+          <div class="footer-contacts-meta" style="margin-top:12px; font-size:12px; color:#94A3B8; display:flex; flex-direction:column; gap:6px;">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i> <strong class="mono">150-CSIRT</strong> (24/7)</span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <strong>Kontak</strong>
+          <ul>
+            <li><a href="tel:15027478">Hotline 150-CSIRT</a></li>
+            <li><a href="mailto:cert@csirt.id">cert@csirt.id</a></li>
+            <li><a href="mailto:insiden@csirt.id">insiden@csirt.id</a></li>
+            <li><a href="beranda.html#konsultasi">Formulir konsultasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <strong>Tautan &amp; Regulasi</strong>
+          <ul>
+            <li><a href="profile.html">Profil CSIRT</a></li>
+            <li><a href="pantau.html">Wilayah pantau</a></li>
+            <li><a href="peringatansiber.html">Peringatan siber</a></li>
+            <li><a href="edukasi.html">Edukasi dan media</a></li>
+            <li><a href="profile.html#rfc2350">RFC 2350</a></li>
+            <li><a href="profile.html#regulasi">UU No. 27 Tahun 2022 tentang PDP</a></li>
+            <li><a href="profile.html#regulasi">Perpres No. 82 Tahun 2022 tentang IIK</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CSIRT. Hak cipta dilindungi.</span>
+        <span>Standar RFC 2350 &amp; koordinasi keamanan siber nasional.</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- MODAL LAPOR INSIDEN -->
+  <div class="modal-backdrop" id="incidentModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="incidentModalTitle">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:var(--red-alert);">Prosedur darurat TLP:AMBER/RED</span>
+          <h3 id="incidentModalTitle" style="font-size:18px; color:var(--navy-primary);">Formulir pelaporan insiden siber</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup formulir">&times;</button>
+      </div>
+      <form id="incidentForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentInstansi">Instansi / organisasi pelapor *</label>
+          <input type="text" id="incidentInstansi" required placeholder="Nama instansi atau pengelola IIV">
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="incidentTlp">Klasifikasi TLP *</label>
+            <select id="incidentTlp">
+              <option value="TLP:RED">TLP:RED (Sangat Rahasia)</option>
+              <option value="TLP:AMBER" selected>TLP:AMBER (Terbatas)</option>
+              <option value="TLP:GREEN">TLP:GREEN (Komunitas)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="incidentKritikalitas">Tingkat kritikalitas *</label>
+            <select id="incidentKritikalitas">
+              <option value="P1">Kritis (P1), sistem lumpuh</option>
+              <option value="P2">Tinggi (P2), gangguan utama</option>
+              <option value="P3">Sedang (P3), anomali atau intrusi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentJenis">Jenis insiden *</label>
+          <select id="incidentJenis">
+            <option>Eksploitasi kerentanan / RCE</option>
+            <option>Serangan DDoS volumetrik</option>
+            <option>Ransomware / malware</option>
+            <option>Data breach / kebocoran</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="incidentKronologi">Kronologi dan IP atau domain terdampak *</label>
+          <textarea id="incidentKronologi" rows="3" required placeholder="Cantumkan waktu kejadian, IP atau URL terdampak, dan kontak PIC."></textarea>
+        </div>
+        <button type="submit" class="btn-emergency-full" style="margin-top:0;">
+          Kirim laporan insiden
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotif" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" style="color:#22C55E; font-size:18px;" aria-hidden="true"></i>
+    <span id="toastMessage">Notifikasi sistem</span>
+  </div>
+
+  <!-- JavaScript khusus Peringatan Siber -->
+  <script src="js/peringatan.js"></script>
+  <script src="js/navbar.js"></script>
+</body>
+</html>

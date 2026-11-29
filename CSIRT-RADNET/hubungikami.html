@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubungi Kami - RADNET-CSIRT Indonesia</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS Terpadu -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .contact-sop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .contact-sop-card {
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .contact-sop-card label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .contact-sop-meta {
+      display: block;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .contact-sop-foot {
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .contact-forum-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .contact-forum-item {
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-left: 4px solid #3B5BDB;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    @media (max-width: 900px) {
+      .contact-hero-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- TOP BAR -->
+     <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:15027478"><i class="fa-solid fa-phone-volume" style="color:#F87171;"></i> 24/7 Hotline: <strong class="mono">150-CSIRT</strong></a>
+        <a href="mailto:cert@csirt.id"><i class="fa-solid fa-envelope"></i> <span class="mono">cert@csirt.id</span></a>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="mono pgp-tag" id="copyPgp" title="Salin Key ID PGP">PGP: 0x9B4F81C2 <i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        <span>|</span>
+        <span class="mono">ID</span>
+      </div>
+    </div>
+  </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <a href="beranda.html" class="brand">
+          <img src="img/logo-radnext.png" alt="radneXt" class="brand-logo" width="376" height="200">
+          <div class="brand-text">
+            <strong>CSIRT Indonesia</strong>
+            <span>Tim tanggap insiden siber nasional</span>
+          </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="profile.html">Profil</a></li>
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="pantau.html">Wilayah Pantau</a></li>
+          <li><a href="peringatansiber.html">Peringatan Siber</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Media</a></li>
+          <li><a href="hubungikami.html" class="active">Hubungi Kami</a></li>
+          <li>
+            <button type="button" class="btn-lapor open-incident-modal">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Lapor insiden
+            </button>
+          </li>
+        </ul>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO BANNER BERGRAFIS: HUBUNGI KAMI -->
+    <section class="pt-0" style="background:#FFFFFF; margin-bottom:24px;">
+      <div style="position:relative; background:linear-gradient(120deg, #3B5BDB 0%, #4C6EF5 55%, #2563EB 100%); color:#FFFFFF; padding:48px 0 86px; overflow:hidden;">
+        <div aria-hidden="true" style="position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.18) 1.2px, transparent 1.2px); background-size:22px 22px; pointer-events:none; z-index:1;"></div>
+        <svg viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+          <circle cx="1180" cy="65" r="115" fill="#FFFFFF" fill-opacity="0.07"></circle>
+          <circle cx="1290" cy="135" r="66" fill="#FACC15" fill-opacity="0.15"></circle>
+          <path d="M-30,190 Q340,115 740,185 T1470,140" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"></path>
+        </svg>
+
+        <div class="container contact-hero-grid" style="position:relative; z-index:2; display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 0.65fr); gap:20px; align-items:center;">
+          <div>
+            <span class="mono" style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FDE047; margin-bottom:8px;">
+              Pusat Kontak &amp; Koordinasi Insiden
+            </span>
+            <h1 style="margin:0; font-size:clamp(26px, 3.5vw, 38px); font-weight:800; color:#FFFFFF; letter-spacing:-0.02em;">
+              Hubungi Kami
+            </h1>
+            <p style="margin:8px 0 0; font-size:14.5px; color:rgba(255,255,255,0.92); max-width:580px; line-height:1.65;">
+              Akses tata cara pelaporan insiden siber, kumpulan dokumen PDF SOP pelaporan, serta forum diskusi dan pelaporan langsung ke tim RADNET-CSIRT.
+            </p>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <div style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); border-radius:14px; padding:16px 18px; backdrop-filter:blur(6px); max-width:310px; width:100%;">
+              <strong class="mono" style="display:block; font-size:12px; color:#FDE047; margin-bottom:6px;">SALURAN SIAGA 24/7</strong>
+              <p style="margin:0 0 8px; font-size:13px; color:#FFFFFF;">Telp: <strong class="mono">150-CSIRT</strong> / <strong class="mono">(031) 5357900</strong></p>
+              <p style="margin:0; font-size:12.5px; color:rgba(255,255,255,0.9);">Email: <span class="mono">csirt@rad.net.id</span></p>
+            </div>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; bottom:-1px; left:0; width:100%; height:64px; z-index:2; display:block;">
+          <polygon points="0,110 1440,25 1440,110" fill="#FFFFFF"></polygon>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 1: TATA CARA PELAPORAN -->
+    <section id="tata-cara-pelaporan" class="section pt-0">
+      <div class="container">
+        <div style="position:relative; overflow:hidden; background:linear-gradient(155deg, #FFFFFF 55%, #EFF6FF 100%); border:1px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 10px 28px rgba(15, 23, 42, 0.05);">
+          <!-- Grafis Geometris Biru Dekoratif -->
+          <svg viewBox="0 0 220 220" aria-hidden="true" style="position:absolute; right:-36px; top:-36px; width:165px; height:165px; pointer-events:none; z-index:0;">
+            <circle cx="155" cy="65" r="75" fill="#3B5BDB" fill-opacity="0.08"></circle>
+            <circle cx="178" cy="45" r="40" fill="#4C6EF5" fill-opacity="0.11"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="section-header" style="text-align:left; max-width:none; margin-bottom:18px;">
+              <span class="section-tag">Prosedur Resmi</span>
+              <h2 style="margin-top:6px;">Tata Cara Pelaporan Insiden Siber</h2>
+              <p style="margin-top:4px;">Ikuti langkah terperinci berikut mulai dari penyiapan bukti, penyusunan isi laporan, hingga pengiriman laporan melalui email resmi.</p>
+            </div>
+
+            <div class="service-grid-3" style="gap:16px;">
+              <!-- STEP 01 -->
+              <div class="service-card" style="background:rgba(255,255,255,0.95); border-top:3px solid #3B5BDB; padding:18px; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span class="mono" style="font-size:11px; font-weight:800; color:#3B5BDB; background:#DBEAFE; padding:3px 9px; border-radius:999px;">STEP 01</span>
+                </div>
+                <h3 style="margin:0; font-size:16px; color:#0F172A;">Identifikasi &amp; Amankan Bukti Awal</h3>
+                <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.6; color:#475569; display:flex; flex-direction:column; gap:5px;">
+                  <li>Catat waktu kejadian lengkap dengan zona waktu (WIB/UTC) dan gejala insiden.</li>
+                  <li>Identifikasi IP, subdomain, direktori, atau akun yang terdampak.</li>
+                  <li>Simpan log akses/sistem, <em>hash</em> berkas, dan tangkapan layar tanpa merusak bukti.</li>
+                </ul>
+              </div>
+
+              <!-- STEP 02 -->
+              <div class="service-card" style="background:rgba(255,255,255,0.95); border-top:3px solid #4C6EF5; padding:18px; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span class="mono" style="font-size:11px; font-weight:800; color:#1D4ED8; background:#E0F2FE; padding:3px 9px; border-radius:999px;">STEP 02</span>
+                </div>
+                <h3 style="margin:0; font-size:16px; color:#0F172A;">Susun Isi Laporan &amp; Klasifikasi TLP</h3>
+                <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.6; color:#475569; display:flex; flex-direction:column; gap:5px;">
+                  <li>Cantumkan nama instansi/PIC, kontak 24/7, jenis insiden, dan kronologi singkat.</li>
+                  <li>Lampirkan indikator teknis (IP/URL/IOC) serta langkah mitigasi awal yang sudah dilakukan.</li>
+                  <li>Tetapkan klasifikasi <strong>TLP:RED</strong>, <strong>TLP:AMBER</strong>, atau <strong>TLP:GREEN</strong> sesuai sensitivitas data.</li>
+                </ul>
+              </div>
+
+              <!-- STEP 03 -->
+              <div class="service-card" style="background:rgba(255,255,255,0.95); border-top:3px solid #2563EB; padding:18px; display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span class="mono" style="font-size:11px; font-weight:800; color:#0369A1; background:#F0F9FF; padding:3px 9px; border-radius:999px;">STEP 03</span>
+                </div>
+                <h3 style="margin:0; font-size:16px; color:#0F172A;">Kirim via Email Resmi &amp; Pantau Triase</h3>
+                <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.6; color:#475569; display:flex; flex-direction:column; gap:5px;">
+                  <li>Kirimkan laporan ke email resmi <a href="mailto:csirt@rad.net.id" class="mono" style="color:#2563EB; font-weight:700;">csirt@rad.net.id</a> atau <a href="mailto:cert@csirt.id" class="mono" style="color:#2563EB; font-weight:700;">cert@csirt.id</a> dengan subjek jelas (misal: <span class="mono">[TLP:AMBER] Insiden Web Shell - Nama Instansi</span>).</li>
+                  <li>Untuk insiden darurat aktif, hubungi juga hotline <strong class="mono">150-CSIRT</strong> / <strong class="mono">(031) 5357900</strong>.</li>
+                  <li>Ikuti koordinasi triase dan mitigasi bersama tim CSIRT hingga penanganan selesai.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- RINGKASAN FORMAT ISI EMAIL LAPORAN -->
+            <div style="margin-top:16px; background:rgba(255,255,255,0.92); border:1px solid #DBEAFE; border-left:4px solid #2563EB; border-radius:14px; padding:14px 18px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                <strong style="font-size:14px; color:#0F172A;">
+                  Checklist Isi Laporan Sebelum Dikirim ke Email
+                </strong>
+                <span class="mono" style="font-size:11px; color:#3B5BDB; font-weight:700;">Tujuan: csirt@rad.net.id &bull; cert@csirt.id</span>
+              </div>
+              <p style="margin:0; font-size:12.5px; line-height:1.6; color:#475569;">
+                <strong>1. Identitas &amp; TLP:</strong> Nama instansi, PIC &amp; nomor/email aktif, serta label TLP &bull;
+                <strong>2. Aset &amp; Waktu:</strong> Domain/IP/sistem terdampak &amp; waktu kejadian &bull;
+                <strong>3. Kronologi &amp; Bukti:</strong> Urutan kejadian, potongan log/IOC (hindari password mentah), &amp; tindakan awal yang sudah dijalankan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SOP PELAPORAN (KUMPULAN PDF) -->
+    <section id="sop-pelaporan-pdf" class="section pt-0">
+      <div class="container">
+        <div style="position:relative; overflow:hidden; background:linear-gradient(155deg, #FFFFFF 55%, #EFF6FF 100%); border:1px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 10px 28px rgba(15, 23, 42, 0.05);">
+          <svg viewBox="0 0 220 220" aria-hidden="true" style="position:absolute; right:-36px; bottom:-36px; width:165px; height:165px; pointer-events:none; z-index:0;">
+            <circle cx="155" cy="155" r="75" fill="#3B5BDB" fill-opacity="0.08"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="section-header" style="text-align:left; max-width:none; margin-bottom:18px;">
+              <span class="section-tag">Dokumen SOP PDF</span>
+              <h2 style="margin-top:6px;">SOP Pelaporan (Kumpulan PDF)</h2>
+              <p style="margin-top:4px;">Pilih dokumen PDF SOP pelaporan yang dibutuhkan untuk membaca langsung atau mengunduh paket dokumen SOP.</p>
+            </div>
+
+            <form id="contactSopForm" style="background:rgba(255,255,255,0.92); border:1px solid #DBEAFE; border-radius:16px; padding:20px;">
+              <div class="contact-sop-grid">
+                <div class="contact-sop-card">
+                  <label>
+                    <input type="checkbox" name="sopPdfItem" value="sop-alur-pelaporan-insiden.pdf" data-file="sop-alur-pelaporan-insiden.pdf" checked style="margin-top:3px; accent-color:#3B5BDB;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-LAP-01: Alur Pelaporan Insiden Siber</strong>
+                      <span class="contact-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-alur-pelaporan-insiden.pdf</span> &bull; Tahapan pelaporan, kontak darurat &amp; SLA awal.</span>
+                    </span>
+                  </label>
+                  <div class="contact-sop-foot">
+                    <span class="mono" style="color:#3B5BDB; font-weight:700;">PDF &bull; 1.2 MB</span>
+                    <a href="docs/sop/sop-alur-pelaporan-insiden.pdf" target="_blank" rel="noopener noreferrer" style="color:#2563EB; font-weight:700; text-decoration:none;">
+                      Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-sop-card">
+                  <label>
+                    <input type="checkbox" name="sopPdfItem" value="sop-klasifikasi-tlp-eskalasi.pdf" data-file="sop-klasifikasi-tlp-eskalasi.pdf" style="margin-top:3px; accent-color:#3B5BDB;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-LAP-02: Klasifikasi TLP &amp; Eskalasi</strong>
+                      <span class="contact-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-klasifikasi-tlp-eskalasi.pdf</span> &bull; Aturan TLP:RED/AMBER/GREEN &amp; prioritas.</span>
+                    </span>
+                  </label>
+                  <div class="contact-sop-foot">
+                    <span class="mono" style="color:#3B5BDB; font-weight:700;">PDF &bull; 980 KB</span>
+                    <a href="docs/sop/sop-klasifikasi-tlp-eskalasi.pdf" target="_blank" rel="noopener noreferrer" style="color:#2563EB; font-weight:700; text-decoration:none;">
+                      Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-sop-card">
+                  <label>
+                    <input type="checkbox" name="sopPdfItem" value="sop-format-bukti-kronologi.pdf" data-file="sop-format-bukti-kronologi.pdf" style="margin-top:3px; accent-color:#4C6EF5;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-LAP-03: Format Kronologi &amp; Bukti Log</strong>
+                      <span class="contact-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-format-bukti-kronologi.pdf</span> &bull; Panduan penyiapan IOC, log &amp; bukti awal.</span>
+                    </span>
+                  </label>
+                  <div class="contact-sop-foot">
+                    <span class="mono" style="color:#2563EB; font-weight:700;">PDF &bull; 1.4 MB</span>
+                    <a href="docs/sop/sop-format-bukti-kronologi.pdf" target="_blank" rel="noopener noreferrer" style="color:#2563EB; font-weight:700; text-decoration:none;">
+                      Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-sop-card">
+                  <label>
+                    <input type="checkbox" name="sopPdfItem" value="sop-koordinasi-pemulihan-pasca-insiden.pdf" data-file="sop-koordinasi-pemulihan-pasca-insiden.pdf" style="margin-top:3px; accent-color:#2563EB;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-LAP-04: Koordinasi &amp; Penutupan Tiket</strong>
+                      <span class="contact-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-koordinasi-pemulihan-pasca-insiden.pdf</span> &bull; Sinkronisasi penanganan &amp; evaluasi.</span>
+                    </span>
+                  </label>
+                  <div class="contact-sop-foot">
+                    <span class="mono" style="color:#2563EB; font-weight:700;">PDF &bull; 1.1 MB</span>
+                    <a href="docs/sop/sop-koordinasi-pemulihan-pasca-insiden.pdf" target="_blank" rel="noopener noreferrer" style="color:#2563EB; font-weight:700; text-decoration:none;">
+                      Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer" style="padding-top:14px; border-top:1px solid #DBEAFE;">
+                <span id="contactSopCount" class="mono" style="font-size:12.5px; font-weight:700; color:#3B5BDB;">1 file PDF SOP dipilih</span>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button type="button" id="contactSopSelectAll" style="padding:9px 14px; border-radius:10px; border:1px solid #BFDBFE; background:#EFF6FF; color:#1D4ED8; font-weight:700; font-size:12.5px; cursor:pointer;">
+                    Pilih Semua PDF
+                  </button>
+                  <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Unduh / Buka PDF SOP Terpilih
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FORUM LAPORAN -->
+    <section id="forum-laporan" class="section pt-0">
+      <div class="container">
+        <div class="bottom-cards-grid">
+
+          <!-- KARTU KIRI: FORMULIR FORUM LAPORAN -->
+          <div class="form-card" style="position:relative; overflow:hidden; background:linear-gradient(155deg, #FFFFFF 55%, #EFF6FF 100%); border:1px solid #E2E8F0; border-radius:20px;">
+            <span class="section-tag" style="display:inline-block; margin-bottom:6px;">Forum Laporan</span>
+            <h2 style="margin:0 0 6px;">Kirim Laporan &amp; Diskusi Insiden</h2>
+            <p style="margin:0 0 16px;">Sampaikan laporan insiden, temuan kerentanan, atau pertanyaan koordinasi ke forum laporan tim CSIRT.</p>
+
+            <form id="reportForumForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="forumNama">Nama Pelapor / PIC *</label>
+                  <input type="text" id="forumNama" required placeholder="Contoh: Tim IT / SOC">
+                </div>
+                <div class="form-group">
+                  <label for="forumInstansi">Instansi / Organisasi *</label>
+                  <input type="text" id="forumInstansi" required placeholder="Contoh: PT / Instansi / ASN">
+                </div>
+                <div class="form-group">
+                  <label for="forumEmail">Email Kontak *</label>
+                  <input type="email" id="forumEmail" required placeholder="nama@instansi.go.id / .co.id">
+                </div>
+                <div class="form-group">
+                  <label for="forumKategori">Kategori Topik &amp; TLP *</label>
+                  <select id="forumKategori">
+                    <option value="Laporan Insiden (TLP:AMBER)">Laporan Insiden (TLP:AMBER)</option>
+                    <option value="Temuan Kerentanan / Web Shell (TLP:AMBER)">Temuan Kerentanan / Web Shell (TLP:AMBER)</option>
+                    <option value="Koordinasi &amp; SOP (TLP:GREEN)">Koordinasi &amp; SOP (TLP:GREEN)</option>
+                    <option value="Insiden Kritis (TLP:RED)">Insiden Kritis (TLP:RED)</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="forumJudul">Ringkasan Judul Laporan *</label>
+                  <input type="text" id="forumJudul" required placeholder="Contoh: Indikasi akses mencurigakan pada subdomain / upload">
+                </div>
+                <div class="form-group full">
+                  <label for="forumIsi">Detail Laporan / Kronologi / Pertanyaan *</label>
+                  <textarea id="forumIsi" rows="3" required placeholder="Tuliskan kronologi singkat, IP/domain terdampak, atau hal yang ingin dikoordinasikan..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <span class="form-note">* Hindari mencantumkan kredensial sensitif/password mentah pada isian laporan.</span>
+                <button type="submit" class="btn-primary">
+                  Kirim ke Forum Laporan
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- KARTU KANAN: PAPAN RINGKASAN FORUM LAPORAN & DARURAT -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="form-card" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:20px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                <h3 style="margin:0; font-size:18px; color:#0F172A;">Papan Thread Laporan Terbaru</h3>
+                <span class="mono" style="font-size:11px; font-weight:700; color:#3B5BDB; background:#EFF6FF; padding:3px 9px; border-radius:999px;">FORUM AKTIF</span>
+              </div>
+              <p style="margin:0 0 12px; font-size:13px; color:#475569;">Laporan yang dikirim melalui formulir akan tampil di daftar berikut sebagai catatan thread lokal sesi ini.</p>
+
+              <div id="forumThreadList" class="contact-forum-feed">
+                <div class="contact-forum-item">
+                  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:4px;">
+                    <span class="mono" style="font-size:10.5px; font-weight:700; color:#3B5BDB;">KOORDINASI &amp; SOP (TLP:GREEN)</span>
+                    <span class="mono" style="font-size:10.5px; color:#64748B;">Tim SOC &bull; Contoh Thread</span>
+                  </div>
+                  <strong style="display:block; font-size:14px; color:#0F172A; margin-bottom:4px;">Panduan format log saat melaporkan indikasi web shell / RCE</strong>
+                  <p style="margin:0; font-size:12.5px; line-height:1.55; color:#475569;">Sertakan stempel waktu, alamat IP sumber, path berkas terdampak, dan status mitigasi awal agar triase dapat berjalan cepat.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="darurat" class="emergency-card">
+              <div>
+                <div class="emergency-badge">Saluran darurat insiden siber</div>
+                <h2>Butuh eskalasi segera?</h2>
+                <p>Hubungi tim siaga SOC Radnet Surabaya untuk insiden aktif yang memerlukan tindakan darurat.</p>
+                <div class="hotline-box">
+                  <span>Hotline SOC Surabaya 24/7</span>
+                  <strong class="mono">(031) 5357900</strong>
+                </div>
+              </div>
+              <button type="button" class="btn-emergency-full open-incident-modal">
+                Buka Modal Lapor Insiden
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+   <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="edu-cta" style="position:relative; overflow:hidden; background:linear-gradient(120deg, #3B5BDB 0%, #4C6EF5 58%, #2563EB 100%); color:#FFFFFF; border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:26px 28px; box-shadow:0 14px 34px rgba(37, 99, 235, 0.22); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+          <!-- Grafis Geometris Halus -->
+          <svg viewBox="0 0 240 160" aria-hidden="true" style="position:absolute; right:-30px; top:-25px; width:190px; height:130px; pointer-events:none; z-index:0;">
+            <circle cx="175" cy="45" r="68" fill="#FFFFFF" fill-opacity="0.08"></circle>
+            <circle cx="200" cy="85" r="36" fill="#FACC15" fill-opacity="0.16"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1; max-width:620px;">
+            <span class="mono" style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#FDE047; margin-bottom:6px;">
+              Saluran Pelaporan Cepat
+            </span>
+            <h3 style="margin:0 0 6px; font-size:clamp(19px, 2.4vw, 24px); font-weight:800; color:#FFFFFF;">
+              Menemukan kejanggalan atau mengalami insiden?
+            </h3>
+            <p style="margin:0; font-size:14px; line-height:1.6; color:rgba(255,255,255,0.92);">
+              Laporkan segera agar tim kami dapat membantu menilai, mengisolasi, dan menangani insiden secara tepat.
+            </p>
+          </div>
+
+          <div style="position:relative; z-index:1; flex-shrink:0;">
+            <button type="button" class="btn-lapor open-incident-modal" style="display:inline-flex; align-items:center; gap:8px; padding:12px 18px; font-size:13px; font-weight:700; background:#FFFFFF !important; color:#DC2626 !important; border:none; border-radius:10px; box-shadow:0 8px 20px rgba(15, 23, 42, 0.22); cursor:pointer;">
+              <i class="fa-solid fa-triangle-exclamation" style="color:#DC2626 !important;" aria-hidden="true"></i>
+              <span>LAPOR INSIDEN</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="edu-disclaimer" style="margin:14px 4px 0; font-size:12.5px; line-height:1.6; color:#64748B;">
+         
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+    <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap" style="display:flex; align-items:center; gap:10px;">
+            <img src="img/radnet.png" alt="radneXt" class="brand-logo">
+            <div class="brand-text">
+              <strong style="display:block; font-size:18px; color:#ffffff; letter-spacing:0.5px;">CSIRT</strong>
+              <span style="display:block; font-size:11px; color:#CBD5E1;">Tim Tanggap Insiden Siber</span>
+            </div>
+          </div>
+          <p>CSIRT mengoordinasikan penanganan insiden siber dan perlindungan infrastruktur informasi vital secara sigap dan terukur.</p>
+          <div class="footer-contacts-meta" style="margin-top:12px; font-size:12px; color:#94A3B8; display:flex; flex-direction:column; gap:6px;">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i> <strong class="mono">150-CSIRT</strong> (24/7)</span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <strong>Kontak</strong>
+          <ul>
+            <li><a href="tel:15027478">Hotline 150-CSIRT</a></li>
+            <li><a href="mailto:cert@csirt.id">cert@csirt.id</a></li>
+            <li><a href="mailto:insiden@csirt.id">insiden@csirt.id</a></li>
+            <li><a href="beranda.html#konsultasi">Formulir konsultasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <strong>Tautan &amp; Regulasi</strong>
+          <ul>
+            <li><a href="profile.html">Profil CSIRT</a></li>
+            <li><a href="pantau.html">Wilayah pantau</a></li>
+            <li><a href="peringatansiber.html">Peringatan siber</a></li>
+            <li><a href="edukasi.html">Edukasi dan media</a></li>
+            <li><a href="profile.html#rfc2350">RFC 2350</a></li>
+            <li><a href="profile.html#regulasi">UU No. 27 Tahun 2022 tentang PDP</a></li>
+            <li><a href="profile.html#regulasi">Perpres No. 82 Tahun 2022 tentang IIK</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CSIRT. Hak cipta dilindungi.</span>
+        <span>Standar RFC 2350 &amp; koordinasi keamanan siber nasional.</span>
+      </div>
+    </div>
+  </footer>
+  <!-- MODAL LAPOR INSIDEN -->
+  <div class="modal-backdrop" id="incidentModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="incidentModalTitle">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:var(--red-alert);">Prosedur darurat TLP:AMBER/RED</span>
+          <h3 id="incidentModalTitle" style="font-size:18px; color:var(--navy-primary);">Formulir pelaporan insiden siber</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup formulir">&times;</button>
+      </div>
+      <form id="incidentForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentInstansi">Instansi / organisasi pelapor *</label>
+          <input type="text" id="incidentInstansi" required placeholder="Nama instansi atau pengelola IIV">
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="incidentTlp">Klasifikasi TLP *</label>
+            <select id="incidentTlp">
+              <option value="TLP:RED">TLP:RED (Sangat Rahasia)</option>
+              <option value="TLP:AMBER" selected>TLP:AMBER (Terbatas)</option>
+              <option value="TLP:GREEN">TLP:GREEN (Komunitas)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="incidentKritikalitas">Tingkat kritikalitas *</label>
+            <select id="incidentKritikalitas">
+              <option value="P1">Kritis (P1), sistem lumpuh</option>
+              <option value="P2">Tinggi (P2), gangguan utama</option>
+              <option value="P3">Sedang (P3), anomali atau intrusi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentJenis">Jenis insiden *</label>
+          <select id="incidentJenis">
+            <option>Ransomware / enkripsi sistem</option>
+            <option>Kebocoran data</option>
+            <option>Web defacement / pengambilalihan akun</option>
+            <option>Serangan DDoS</option>
+            <option>Malware / APT</option>
+            <option>Eksploitasi kerentanan / RCE</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="incidentKronologi">Kronologi dan IP atau domain terdampak *</label>
+          <textarea id="incidentKronologi" rows="3" required placeholder="Cantumkan waktu kejadian, IP atau URL terdampak, dan kontak PIC."></textarea>
+        </div>
+        <button type="submit" class="btn-emergency-full" style="margin-top:0;">
+          Kirim laporan insiden
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotif" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" style="color:#22C55E; font-size:18px;" aria-hidden="true"></i>
+    <span id="toastMessage">Notifikasi sistem</span>
+  </div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toastNotif');
+      const toastMsg = document.getElementById('toastMessage');
+
+      function notify(text) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(window.__csirtToastTimer);
+        window.__csirtToastTimer = setTimeout(() => toastEl.classList.remove('show'), 3500);
+      }
+
+      // SOP PDF Selection & Download
+      const sopForm = document.getElementById('contactSopForm');
+      const sopSelectAllBtn = document.getElementById('contactSopSelectAll');
+      const sopCountEl = document.getElementById('contactSopCount');
+
+      if (sopForm) {
+        const getChecks = () => Array.from(sopForm.querySelectorAll('input[name="sopPdfItem"]'));
+
+        function syncSopCount() {
+          const checked = getChecks().filter((el) => el.checked);
+          if (sopCountEl) {
+            sopCountEl.textContent = checked.length + ' file PDF SOP dipilih';
+          }
+          if (sopSelectAllBtn) {
+            sopSelectAllBtn.textContent = checked.length === getChecks().length ? 'Batal Pilih Semua' : 'Pilih Semua PDF';
+          }
+        }
+
+        sopForm.addEventListener('change', syncSopCount);
+
+        if (sopSelectAllBtn) {
+          sopSelectAllBtn.addEventListener('click', () => {
+            const allChecked = getChecks().every((el) => el.checked);
+            getChecks().forEach((el) => { el.checked = !allChecked; });
+            syncSopCount();
+          });
+        }
+
+        sopForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const checked = getChecks().filter((el) => el.checked);
+          if (!checked.length) {
+            notify('Pilih minimal satu dokumen PDF SOP terlebih dahulu.');
+            return;
+          }
+          const files = checked.map((el) => el.dataset.file);
+          files.slice(0, 2).forEach((fileName) => {
+            window.open('docs/sop/' + fileName, '_blank', 'noopener,noreferrer');
+          });
+          notify('Memproses ' + files.length + ' PDF SOP: ' + files.join(', '));
+        });
+
+        syncSopCount();
+      }
+
+      // Forum Laporan Submission
+      const forumForm = document.getElementById('reportForumForm');
+      const forumList = document.getElementById('forumThreadList');
+
+      if (forumForm && forumList) {
+        forumForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nama = document.getElementById('forumNama').value.trim();
+          const instansi = document.getElementById('forumInstansi').value.trim();
+          const kategori = document.getElementById('forumKategori').value;
+          const judul = document.getElementById('forumJudul').value.trim();
+          const isi = document.getElementById('forumIsi').value.trim();
+
+          const item = document.createElement('div');
+          item.className = 'contact-forum-item';
+
+          const header = document.createElement('div');
+          header.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:4px;';
+
+          const badge = document.createElement('span');
+          badge.className = 'mono';
+          badge.style.cssText = 'font-size:10.5px; font-weight:700; color:#2563EB;';
+          badge.textContent = kategori;
+
+          const meta = document.createElement('span');
+          meta.className = 'mono';
+          meta.style.cssText = 'font-size:10.5px; color:#64748B;';
+          meta.textContent = nama + ' • ' + instansi + ' • Baru saja';
+
+          const titleEl = document.createElement('strong');
+          titleEl.style.cssText = 'display:block; font-size:14px; color:#0F172A; margin-bottom:4px;';
+          titleEl.textContent = judul;
+
+          const bodyEl = document.createElement('p');
+          bodyEl.style.cssText = 'margin:0; font-size:12.5px; line-height:1.55; color:#475569;';
+          bodyEl.textContent = isi;
+
+          header.appendChild(badge);
+          header.appendChild(meta);
+          item.appendChild(header);
+          item.appendChild(titleEl);
+          item.appendChild(bodyEl);
+
+          forumList.prepend(item);
+          forumForm.reset();
+          notify('Laporan berhasil ditambahkan ke papan forum laporan.');
+        });
+      }
+
+      // Incident Modal & Incident Form
+      const modal = document.getElementById('incidentModal');
+      const closeBtn = document.getElementById('closeModalBtn');
+      const openBtns = document.querySelectorAll('.open-incident-modal');
+      const incidentForm = document.getElementById('incidentForm');
+
+      openBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (modal) modal.classList.add('show');
+        });
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => modal.classList.remove('show'));
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('show');
+        });
+      }
+
+      if (incidentForm && modal) {
+        incidentForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          modal.classList.remove('show');
+          incidentForm.reset();
+          notify('Tiket insiden darurat telah tercatat untuk ditindaklanjuti.');
+        });
+      }
+    })();
+  </script>
+
+  <script src="js/navbar.js"></script>
+</body>
+</html>

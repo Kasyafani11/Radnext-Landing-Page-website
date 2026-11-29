@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edukasi &amp; Media - CSIRT Indonesia</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Menghubungkan file CSS eksternal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/edukasi.css">
+
+  <style>
+    .edu-bulletin-thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #0F172A;
+      display: block;
+    }
+    .edu-sop-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .edu-sop-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .edu-sop-item {
+      border: 1px solid #DBEAFE;
+      background: linear-gradient(160deg, #FFFFFF 55%, #EFF6FF 100%);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .edu-sop-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .edu-sop-meta {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+      display: block;
+    }
+    .edu-sop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NOTIFICATION BAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:15027478"><i class="fa-solid fa-phone-volume" style="color:#F87171;" aria-hidden="true"></i> 24/7 Hotline: <strong class="mono">150-CSIRT</strong></a>
+        <a href="mailto:cert@csirt.id"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></a>
+      </div>
+      <div class="topbar-right">
+        <span class="mono pgp-tag">PGP: 0x9B4F81C2</span>
+        <span>|</span>
+        <span class="mono"><strong>ID</strong> / EN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="beranda.html" class="brand">
+        <img src="img/logo-radnext.png" alt="radneXt" class="brand-logo" width="376" height="200">
+        <div class="brand-text">
+          <strong>CSIRT INDONESIA</strong>
+          <span>TIM TANGGAP INSIDEN SIBER NASIONAL</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="profile.html">Profil</a></li>
+        <li><a href="beranda.html">Beranda</a></li>
+        <li><a href="pantau.html">Wilayah Pantau</a></li>
+        <li><a href="peringatansiber.html">Peringatan Siber</a></li>
+        <li><a href="edukasi.html" class="active">Edukasi &amp; Media</a></li>
+        <li><a href="hubungikami.html">Hubungi Kami</a></li>
+        <li>
+          <button type="button" class="btn-lapor open-incident-modal">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> LAPOR INSIDEN
+          </button>
+        </li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+  
+    
+    <!-- BULETIN BERITA & EDUKASI BERGAMBAR UNSPLASH -->
+    <section id="berita" class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div style="position:relative; overflow:hidden; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 10px 28px rgba(15, 23, 42, 0.05);">
+          <!-- Grafis Geometris Biru Dekoratif -->
+          <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; right:-42px; top:-42px; width:180px; height:180px; pointer-events:none; z-index:0;">
+            <circle cx="165" cy="70" r="78" fill="#3B5BDB" fill-opacity="0.07"></circle>
+            <circle cx="188" cy="48" r="42" fill="#4C6EF5" fill-opacity="0.10"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="section-header" style="text-align:left; max-width:none; margin-bottom:18px;">
+              <span class="section-tag">Buletin berita &amp; edukasi</span>
+              <h2 style="margin-top:6px;">Kabar, Panduan, dan Aturan Terbaru</h2>
+              <p style="margin-top:4px;">Buletin berita dan bacaan edukasi dilengkapi visual pendukung. Setiap kartu menautkan ke sumber aslinya.</p>
+            </div>
+
+            <div class="edu-toolbar" style="margin-bottom:10px;">
+              <div class="edu-chips" id="eduChips" role="group" aria-label="Filter kategori">
+                <button type="button" class="edu-chip active" data-filter="all" aria-pressed="true">Semua</button>
+                <button type="button" class="edu-chip" data-filter="berita" aria-pressed="false">Berita</button>
+                <button type="button" class="edu-chip" data-filter="edukasi" aria-pressed="false">Edukasi</button>
+                <button type="button" class="edu-chip" data-filter="panduan" aria-pressed="false">Panduan</button>
+                <button type="button" class="edu-chip" data-filter="regulasi" aria-pressed="false">Regulasi &amp; Laporan</button>
+              </div>
+              <label class="edu-search" for="eduSearch">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="eduSearch" placeholder="Cari topik, misalnya phishing" aria-label="Cari artikel">
+              </label>
+            </div>
+            <p class="edu-count" id="eduCount" aria-live="polite" style="margin-bottom:16px;"></p>
+
+            <div class="edu-grid" id="eduGrid" style="gap:18px;">
+              <article class="edu-card" data-cat="berita" data-search="pemprov jawa tengah dan bssn perkuat kerja sama keamanan siber pemerintah provinsi jawa tengah dan badan siber dan sandi negara (bssn) memperkuat kolaborasi untuk meningkatkan keamanan siber di daerah. antara berita">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=75" alt="Ilustrasi kolaborasi keamanan siber daerah dan pusat" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1E3A8A,#3B5BDB); color:#FFFFFF;">
+                    <i class="fa-solid fa-shield-halved" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-berita">Berita</span>
+                  <span class="edu-date">21 Agustus 2026</span>
+                </div>
+                <h3 style="margin-top:8px;">Pemprov Jawa Tengah dan BSSN perkuat kerja sama keamanan siber</h3>
+                <p style="flex:1;">Pemerintah Provinsi Jawa Tengah dan Badan Siber dan Sandi Negara (BSSN) memperkuat kolaborasi untuk meningkatkan keamanan siber di daerah.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">ANTARA</span>
+                  <a href="https://www.antaranews.com/berita/5706029/jateng-bssn-perkuat-kolaborasi-tingkatkan-keamanan-siber" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="berita" data-search="bssn catat sekitar 5,5 miliar serangan siber sepanjang 2025 menurut data bssn yang dikutip metro tv, jumlahnya naik sekitar tujuh kali lipat dibanding rata-rata tahunan 2020-2024. artikel ini juga mengajak masyarakat memverifikasi informasi sebelum membuka layanan digital. metro tv berita">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=75" alt="Visualisasi data dan aktivitas keamanan jaringan siber" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1E3A8A,#3B5BDB); color:#FFFFFF;">
+                    <i class="fa-solid fa-chart-line" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-berita">Berita</span>
+                  <span class="edu-date">3 Juni 2026</span>
+                </div>
+                <h3 style="margin-top:8px;">BSSN catat sekitar 5,5 miliar serangan siber sepanjang 2025</h3>
+                <p style="flex:1;">Menurut data BSSN yang dikutip Metro TV, jumlahnya naik sekitar tujuh kali lipat dibanding rata-rata tahunan 2020-2024. Artikel ini juga mengajak masyarakat memverifikasi informasi sebelum membuka layanan digital.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">Metro TV</span>
+                  <a href="https://www.metrotvnews.com/read/kewCj2le-ancaman-siber-merajalela-edukasi-keamanan-digital-terus-digenjot" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="berita" data-search="bssn: kolaborasi jadi kunci ketahanan siber nasional laporan lanskap keamanan siber 2024 memetakan proyeksi ancaman 2025: malware pencuri data, ransomware, dan web defacement yang dibantu kecerdasan buatan. sejak 2024, struktur csirt bssn juga menjangkau pemerintah daerah. govinsider berita">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=75" alt="Infrastruktur pusat data dan ketahanan sistem digital" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1D4ED8,#4C6EF5); color:#FFFFFF;">
+                    <i class="fa-solid fa-server" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-berita">Berita</span>
+                  <span class="edu-date">Tanpa tanggal tercantum</span>
+                </div>
+                <h3 style="margin-top:8px;">BSSN: kolaborasi jadi kunci ketahanan siber nasional</h3>
+                <p style="flex:1;">Laporan Lanskap Keamanan Siber 2024 memetakan proyeksi ancaman 2025: malware pencuri data, ransomware, dan web defacement yang dibantu kecerdasan buatan. Sejak 2024, struktur CSIRT BSSN juga menjangkau pemerintah daerah.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">GovInsider</span>
+                  <a href="https://govinsider.asia/indo-en/article/bssn-kolaborasi-adalah-kunci-ketahanan-siber-nasional" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="edukasi" data-search="mengenal bahaya phishing dan cara mengenali tautan penipuan mengacu pada edukasi bssn, phishing memakai tautan palsu yang meniru lembaga resmi. kunci amannya: jangan mudah membagikan data pribadi kepada pihak mana pun di ruang digital. rri edukasi">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=75" alt="Ilustrasi kewaspadaan tautan palsu dan keamanan akun" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#0F172A,#2563EB); color:#FFFFFF;">
+                    <i class="fa-solid fa-fish-fins" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-edukasi">Edukasi</span>
+                  <span class="edu-date">25 Juli 2026</span>
+                </div>
+                <h3 style="margin-top:8px;">Mengenal bahaya phishing dan cara mengenali tautan penipuan</h3>
+                <p style="flex:1;">Mengacu pada edukasi BSSN, phishing memakai tautan palsu yang meniru lembaga resmi. Kunci amannya: jangan mudah membagikan data pribadi kepada pihak mana pun di ruang digital.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">RRI</span>
+                  <a href="https://rri.co.id/singaraja/iptek/2596583/mengenal-bahaya-phishing-dan-cara-mengenali-tautan-penipuan-online" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="edukasi" data-search="bssn bagikan kiat agar tidak terkecoh sms phishing pastikan sms benar-benar dari penyedia layanan resmi, lalu cermati tautannya. pelaku bisa memakai https dan mengubah nama bank sedikit saja sehingga sulit terlihat. antara jabar edukasi">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=75" alt="Penggunaan perangkat digital dan pemeriksaan pesan masuk" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#0F172A,#2563EB); color:#FFFFFF;">
+                    <i class="fa-solid fa-mobile-screen-button" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-edukasi">Edukasi</span>
+                  <span class="edu-date">Lebaran 2025</span>
+                </div>
+                <h3 style="margin-top:8px;">BSSN bagikan kiat agar tidak terkecoh SMS phishing</h3>
+                <p style="flex:1;">Pastikan SMS benar-benar dari penyedia layanan resmi, lalu cermati tautannya. Pelaku bisa memakai https dan mengubah nama bank sedikit saja sehingga sulit terlihat.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">ANTARA Jabar</span>
+                  <a href="https://jabar.antaranews.com/berita/591721/simak-bssn-berbagi-kiat-agar-masyarakat-tak-terkecoh-sms-phishing-lebaran-2025" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="panduan" data-search="#stopransomware guide panduan dua bagian: praktik pencegahan ransomware dan pemerasan data, ditambah daftar langkah respons saat serangan terjadi. para penyusunnya tidak menyarankan membayar tebusan. cisa (amerika serikat) panduan">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" alt="Kode keamanan dan pencegahan serangan ransomware" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1E3A8A,#3B5BDB); color:#FFFFFF;">
+                    <i class="fa-solid fa-code" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-panduan">Panduan</span>
+                  <span class="edu-date">Terbaru: Oktober 2023</span>
+                </div>
+                <h3 style="margin-top:8px;">#StopRansomware Guide</h3>
+                <p style="flex:1;">Panduan dua bagian: praktik pencegahan ransomware dan pemerasan data, ditambah daftar langkah respons saat serangan terjadi. Para penyusunnya tidak menyarankan membayar tebusan.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">CISA (Amerika Serikat)</span>
+                  <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="panduan" data-search="nist sp 800-61 rev. 3: panduan respons insiden revisi final april 2025 menggantikan edisi 2012. respons insiden kini dilihat sebagai bagian dari manajemen risiko siber dan disusun mengikuti cybersecurity framework 2.0. nist (amerika serikat) panduan">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=75" alt="Jaringan dan respons insiden keamanan informasi" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1D4ED8,#4C6EF5); color:#FFFFFF;">
+                    <i class="fa-solid fa-network-wired" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-panduan">Panduan</span>
+                  <span class="edu-date">April 2025</span>
+                </div>
+                <h3 style="margin-top:8px;">NIST SP 800-61 Rev. 3: Panduan Respons Insiden</h3>
+                <p style="flex:1;">Revisi final April 2025 menggantikan edisi 2012. Respons insiden kini dilihat sebagai bagian dari manajemen risiko siber dan disusun mengikuti Cybersecurity Framework 2.0.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">NIST (Amerika Serikat)</span>
+                  <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="panduan" data-search="owasp top 10:2025: risiko keamanan aplikasi web daftar sepuluh risiko paling kritis pada aplikasi web. broken access control tetap di urutan pertama, sedangkan security misconfiguration naik ke urutan kedua. owasp panduan">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=700&q=75" alt="Analisis kerentanan dan pengamanan aplikasi web" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#0F172A,#2563EB); color:#FFFFFF;">
+                    <i class="fa-solid fa-bug-slash" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-panduan">Panduan</span>
+                  <span class="edu-date">Edisi 2025</span>
+                </div>
+                <h3 style="margin-top:8px;">OWASP Top 10:2025: risiko keamanan aplikasi web</h3>
+                <p style="flex:1;">Daftar sepuluh risiko paling kritis pada aplikasi web. Broken Access Control tetap di urutan pertama, sedangkan Security Misconfiguration naik ke urutan kedua.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">OWASP</span>
+                  <a href="https://owasp.org/Top10/2025/0x00_2025-Introduction/" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="regulasi" data-search="uu nomor 27 tahun 2022 tentang pelindungan data pribadi mengatur hak pemilik data, kewajiban pengendali dan prosesor data, transfer data, sanksi, hingga ketentuan pidana. status di basis data bpk: berlaku. jdih bpk regulasi">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=75" alt="Dokumen regulasi dan tata kelola pelindungan data pribadi" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1E3A8A,#3B5BDB); color:#FFFFFF;">
+                    <i class="fa-solid fa-scale-balanced" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-regulasi">Regulasi</span>
+                  <span class="edu-date">Ditetapkan 17 Oktober 2022</span>
+                </div>
+                <h3 style="margin-top:8px;">UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi</h3>
+                <p style="flex:1;">Mengatur hak pemilik data, kewajiban pengendali dan prosesor data, transfer data, sanksi, hingga ketentuan pidana. Status di basis data BPK: berlaku.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">JDIH BPK</span>
+                  <a href="https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="regulasi" data-search="peraturan bssn nomor 5 tahun 2024: rencana aksi nasional keamanan siber 2024-2028 dokumen resmi yang memuat arah kebijakan dan rencana aksi nasional keamanan siber untuk periode 2024 sampai 2028. jdih bpk regulasi">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=75" alt="Kebijakan strategis dan rencana aksi keamanan siber nasional" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#1D4ED8,#4C6EF5); color:#FFFFFF;">
+                    <i class="fa-solid fa-file-contract" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-regulasi">Regulasi</span>
+                  <span class="edu-date">2024</span>
+                </div>
+                <h3 style="margin-top:8px;">Peraturan BSSN Nomor 5 Tahun 2024: Rencana Aksi Nasional Keamanan Siber 2024-2028</h3>
+                <p style="flex:1;">Dokumen resmi yang memuat arah kebijakan dan rencana aksi nasional keamanan siber untuk periode 2024 sampai 2028.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">JDIH BPK</span>
+                  <a href="https://peraturan.bpk.go.id/Download/370275/peraturan-bssn-no-5-tahun-2024.pdf" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="edu-card" data-cat="regulasi" data-search="lanskap keamanan siber indonesia 2023 laporan tahunan bssn tentang kondisi keamanan siber indonesia sepanjang 2023 beserta prediksi ancaman 2024. salinan pdf ini dihosting situs csirt kemenpora. id-sirtii/cc bssn laporan">
+                <div style="aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; background:#0F172A;">
+                  <img class="edu-bulletin-thumb" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=75" alt="Laporan analitik dan pemetaan lanskap keamanan siber" loading="lazy" style="width:100%; height:100%; object-fit:cover; margin:0; border-radius:0;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#0F172A,#2563EB); color:#FFFFFF;">
+                    <i class="fa-solid fa-file-lines" style="font-size:22px;" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="edu-card-top">
+                  <span class="edu-badge edu-regulasi">Laporan</span>
+                  <span class="edu-date">Tahun laporan 2023</span>
+                </div>
+                <h3 style="margin-top:8px;">Lanskap Keamanan Siber Indonesia 2023</h3>
+                <p style="flex:1;">Laporan tahunan BSSN tentang kondisi keamanan siber Indonesia sepanjang 2023 beserta prediksi ancaman 2024. Salinan PDF ini dihosting situs CSIRT Kemenpora.</p>
+                <div class="edu-card-foot">
+                  <span class="edu-src">Id-SIRTII/CC BSSN</span>
+                  <a href="https://csirt.kemenpora.go.id/wp-content/uploads/2025/02/keamanan.pdf" target="_blank" rel="noopener noreferrer" class="edu-link">Baca di sumber <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="edu-empty" id="eduEmpty" hidden>
+              <p>Tidak ada artikel yang cocok. Coba kata kunci lain atau pilih kategori Semua.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- MITIGASI DASAR & TIPS PHISHING -->
+   <section id="tips" class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div style="position:relative; overflow:hidden; background:linear-gradient(155deg, #FFFFFF 55%, #EFF6FF 100%); border:1px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 10px 28px rgba(15, 23, 42, 0.05);">
+          <!-- Grafis Geometris Biru Dekoratif -->
+          <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; right:-42px; bottom:-42px; width:180px; height:180px; pointer-events:none; z-index:0;">
+            <circle cx="165" cy="170" r="78" fill="#3B5BDB" fill-opacity="0.08"></circle>
+            <circle cx="188" cy="192" r="42" fill="#4C6EF5" fill-opacity="0.11"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="section-header" style="text-align:left; max-width:none; margin-bottom:18px;">
+              <span class="section-tag">Mitigasi dasar</span>
+              <h2 style="margin-top:6px;">Langkah Mitigasi Dasar &amp; Pencegahan Phishing</h2>
+              <p style="margin-top:4px;">Kebiasaan mitigasi dasar untuk menekan risiko insiden serta imbauan BSSN di <a href="https://jabar.antaranews.com/berita/591721/simak-bssn-berbagi-kiat-agar-masyarakat-tak-terkecoh-sms-phishing-lebaran-2025" target="_blank" rel="noopener noreferrer" class="edu-inline">ANTARA</a> dan <a href="https://rri.co.id/singaraja/iptek/2596583/mengenal-bahaya-phishing-dan-cara-mengenali-tautan-penipuan-online" target="_blank" rel="noopener noreferrer" class="edu-inline">RRI</a>.</p>
+            </div>
+
+            <ol class="edu-steps" style="margin:0;">
+              <li style="background:rgba(255,255,255,0.92); border:1px solid #DBEAFE; border-radius:14px;">
+                <span class="edu-num" style="background:#3B5BDB;">1</span>
+                <div>
+                  <h3 style="margin:0 0 4px;">Cek siapa pengirimnya &amp; batasi akses</h3>
+                  <p style="margin:0;">Pastikan pesan/perubahan datang dari sumber resmi, serta terapkan prinsip hak akses minimum (<em>least privilege</em>) dan MFA/2FA.</p>
+                </div>
+              </li>
+
+              <li style="background:rgba(255,255,255,0.92); border:1px solid #DBEAFE; border-radius:14px;">
+                <span class="edu-num" style="background:#3B5BDB;">2</span>
+                <div>
+                  <h3 style="margin:0 0 4px;">Perhatikan tautannya &amp; perbarui sistem</h3>
+                  <p style="margin:0;">Baca nama domain huruf demi huruf sebelum klik, sekaligus rutin melakukan <em>patch</em> sistem operasi, aplikasi, dan <em>plugin</em>.</p>
+                </div>
+              </li>
+
+              <li style="background:rgba(255,255,255,0.92); border:1px solid #DBEAFE; border-radius:14px;">
+                <span class="edu-num" style="background:#4C6EF5;">3</span>
+                <div>
+                  <h3 style="margin:0 0 4px;">Gembok https bukan jaminan &amp; siapkan backup</h3>
+                  <p style="margin:0;">Situs palsu juga bisa memakai https; pastikan alamat domain benar dan lakukan pencadangan data (<em>backup</em>) rutin yang terisolasi.</p>
+                </div>
+              </li>
+
+              <li style="background:rgba(255,255,255,0.92); border:1px solid #DBEAFE; border-radius:14px;">
+                <span class="edu-num" style="background:#4C6EF5;">4</span>
+                <div>
+                  <h3 style="margin:0 0 4px;">Jangan bagikan data pribadi</h3>
+                  <p style="margin:0;">Kode OTP, kata sandi, dan kredensial sensitif tidak boleh diberikan kepada siapa pun, termasuk yang mengaku petugas.</p>
+                </div>
+              </li>
+
+              <li style="background:rgba(255,255,255,0.92); border:1px solid #DBEAFE; border-radius:14px;">
+                <span class="edu-num" style="background:#2563EB;">5</span>
+                <div>
+                  <h3 style="margin:0 0 4px;">Verifikasi lewat kanal resmi &amp; pantau log</h3>
+                  <p style="margin:0;">Ragu? Hubungi layanan melalui kanal resmi, catat kronologi dan log saat ada anomali, lalu segera laporkan ke tim CSIRT.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ KEAMANAN SIBER -->
+    <section id="faq" class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div style="position:relative; overflow:hidden; background:linear-gradient(155deg, #FFFFFF 55%, #EFF6FF 100%); border:1px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 10px 28px rgba(15, 23, 42, 0.05);">
+          <!-- Grafis Geometris Biru Dekoratif -->
+          <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; right:-42px; top:-42px; width:180px; height:180px; pointer-events:none; z-index:0;">
+            <circle cx="165" cy="70" r="78" fill="#3B5BDB" fill-opacity="0.07"></circle>
+            <circle cx="188" cy="48" r="42" fill="#4C6EF5" fill-opacity="0.10"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="section-header" style="text-align:left; max-width:none; margin-bottom:18px;">
+              <span class="section-tag">FAQ siber</span>
+              <h2 style="margin-top:6px;">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+              <p style="margin-top:4px;">Jawaban singkat seputar pelaporan insiden, penanganan awal, dan keamanan digital.</p>
+            </div>
+
+            <div class="edu-faq" style="display:flex; flex-direction:column; gap:10px;">
+              <details open style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #3B5BDB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Apa yang harus dilakukan pertama kali saat sistem terindikasi terkena serangan siber?</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Isolasi perangkat atau layanan yang terdampak dari jaringan agar penyebaran meluas, amankan bukti/log dan waktu kejadian, lalu segera hubungi tim CSIRT atau isi formulir lapor insiden.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #3B5BDB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Bagaimana membedakan tautan atau pesan resmi dengan phishing?</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Periksa ejaan nama domain secara teliti, hindari mengklik tautan mendesak dari pesan yang tidak diharapkan, dan buka situs/aplikasi resmi secara langsung melalui <em>bookmark</em> atau alamat resmi.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #4C6EF5; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Apakah kata sandi yang kuat saja sudah cukup melindungi akun?</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Belum cukup. Selalu aktifkan autentikasi multifaktor (MFA/2FA) dan gunakan kata sandi unik pada setiap layanan agar satu kebocoran akun tidak berdampak ke akun lain.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #2563EB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Seberapa penting pencadangan data (backup) dalam mitigasi ransomware?</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Sangat penting. <em>Backup</em> berkala yang tersimpan terpisah (<em>offline</em>/<em>immutable</em>) membantu pemulihan layanan lebih cepat tanpa harus memenuhi tuntutan tebusan.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAMUS SIBER -->
+    <section id="istilah" class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div style="position:relative; overflow:hidden; background:linear-gradient(155deg, #FFFFFF 55%, #EFF6FF 100%); border:1px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 10px 28px rgba(15, 23, 42, 0.05);">
+          <!-- Grafis Geometris Biru Dekoratif -->
+          <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; right:-42px; bottom:-42px; width:180px; height:180px; pointer-events:none; z-index:0;">
+            <circle cx="165" cy="170" r="78" fill="#3B5BDB" fill-opacity="0.08"></circle>
+            <circle cx="188" cy="192" r="42" fill="#4C6EF5" fill-opacity="0.11"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="section-header" style="text-align:left; max-width:none; margin-bottom:18px;">
+              <span class="section-tag">Kamus siber</span>
+              <h2 style="margin-top:6px;">Kamus Singkat Keamanan Siber</h2>
+              <p style="margin-top:4px;">Klik istilah untuk melihat penjelasannya.</p>
+            </div>
+
+            <div class="edu-faq" id="eduFaq" style="display:flex; flex-direction:column; gap:10px;">
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #3B5BDB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Phishing</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Penipuan yang memancing Anda memberikan data pribadi lewat pesan, email, atau situs palsu yang menyerupai lembaga resmi.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #3B5BDB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Malware</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Perangkat lunak berbahaya yang dirancang untuk merusak atau mengakses sistem komputer tanpa izin.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #4C6EF5; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Ransomware</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Jenis malware yang mengenkripsi berkas sehingga tidak bisa dipakai, lalu pelaku meminta tebusan agar berkas dibuka kembali.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #4C6EF5; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">DDoS</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Serangan yang membanjiri sebuah layanan dengan lalu lintas palsu sampai layanan itu lambat atau tidak bisa diakses.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #2563EB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Web defacement</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Pengubahan tampilan situs oleh peretas, misalnya mengganti halaman utama dengan pesan mereka sendiri.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #2563EB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">CSIRT</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;"><em>Computer Security Incident Response Team</em>, yaitu tim yang menerima laporan, menganalisis, dan membantu memulihkan sistem saat terjadi insiden keamanan siber.</p>
+              </details>
+
+              <details style="background:rgba(255,255,255,0.94); border:1px solid #DBEAFE; border-left:3px solid #3B5BDB; border-radius:12px; padding:12px 16px;">
+                <summary style="cursor:pointer; font-weight:700; color:#0F172A;">Kebocoran data</summary>
+                <p style="margin:8px 0 0; font-size:13.5px; line-height:1.65; color:#475569;">Kejadian ketika data yang seharusnya rahasia terbuka atau tersebar kepada pihak yang tidak berhak.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM KUMPULAN PDF SOP PENANGANAN -->
+    <section id="sop-pdf" class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div style="position:relative; overflow:hidden; background:linear-gradient(155deg, #FFFFFF 55%, #EFF6FF 100%); border:1px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 10px 28px rgba(15, 23, 42, 0.05);">
+          <!-- Grafis Geometris Biru Dekoratif -->
+          <svg viewBox="0 0 240 240" aria-hidden="true" style="position:absolute; right:-42px; top:-42px; width:180px; height:180px; pointer-events:none; z-index:0;">
+            <circle cx="165" cy="70" r="78" fill="#3B5BDB" fill-opacity="0.08"></circle>
+            <circle cx="188" cy="48" r="42" fill="#4C6EF5" fill-opacity="0.11"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1;">
+            <div class="section-header" style="text-align:left; max-width:none; margin-bottom:18px;">
+              <span class="section-tag">Dokumen SOP PDF</span>
+              <h2 style="margin-top:6px;">Kumpulan PDF SOP Penanganan Insiden</h2>
+              <p style="margin-top:4px;">Pilih satu atau beberapa dokumen PDF SOP penanganan di bawah ini, lengkapi data pemohon/tim, lalu unduh atau ajukan paket SOP.</p>
+            </div>
+
+            <form id="sopPdfForm" class="edu-sop-box" style="background:rgba(255,255,255,0.92); border-color:#DBEAFE; box-shadow:none;">
+              <div class="edu-sop-list">
+                <div class="edu-sop-item" style="background:#FFFFFF; border-color:#DBEAFE;">
+                  <label>
+                    <input type="checkbox" name="sopDoc" value="sop-triase-insiden.pdf" data-file="sop-triase-insiden.pdf" checked style="margin-top:3px; accent-color:#3B5BDB;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-01: Triase &amp; Eskalasi Insiden Siber</strong>
+                      <span class="edu-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-triase-insiden.pdf</span> &bull; Klasifikasi &amp; alur pelaporan</span>
+                    </span>
+                  </label>
+                  <div style="padding-top:8px; border-top:1px solid #F1F5F9; display:flex; justify-content:flex-end;">
+                    <a href="docs/sop/sop-triase-insiden.pdf" target="_blank" rel="noopener noreferrer" class="edu-link">Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+
+                <div class="edu-sop-item" style="background:#FFFFFF; border-color:#DBEAFE;">
+                  <label>
+                    <input type="checkbox" name="sopDoc" value="sop-mitigasi-malware-ransomware.pdf" data-file="sop-mitigasi-malware-ransomware.pdf" style="margin-top:3px; accent-color:#3B5BDB;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-02: Penanganan Malware &amp; Ransomware</strong>
+                      <span class="edu-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-mitigasi-malware-ransomware.pdf</span> &bull; Isolasi &amp; pemulihan</span>
+                    </span>
+                  </label>
+                  <div style="padding-top:8px; border-top:1px solid #F1F5F9; display:flex; justify-content:flex-end;">
+                    <a href="docs/sop/sop-mitigasi-malware-ransomware.pdf" target="_blank" rel="noopener noreferrer" class="edu-link">Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+
+                <div class="edu-sop-item" style="background:#FFFFFF; border-color:#DBEAFE;">
+                  <label>
+                    <input type="checkbox" name="sopDoc" value="sop-respons-ddos-webshell.pdf" data-file="sop-respons-ddos-webshell.pdf" style="margin-top:3px; accent-color:#4C6EF5;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-03: Mitigasi DDoS, Web Shell &amp; Intrusi Web</strong>
+                      <span class="edu-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-respons-ddos-webshell.pdf</span> &bull; Blokir &amp; pembersihan</span>
+                    </span>
+                  </label>
+                  <div style="padding-top:8px; border-top:1px solid #F1F5F9; display:flex; justify-content:flex-end;">
+                    <a href="docs/sop/sop-respons-ddos-webshell.pdf" target="_blank" rel="noopener noreferrer" class="edu-link">Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+
+                <div class="edu-sop-item" style="background:#FFFFFF; border-color:#DBEAFE;">
+                  <label>
+                    <input type="checkbox" name="sopDoc" value="sop-pelindungan-data-forensik.pdf" data-file="sop-pelindungan-data-forensik.pdf" style="margin-top:3px; accent-color:#2563EB;">
+                    <span>
+                      <strong style="color:#0F172A;">SOP-04: Preservasi Log &amp; Pelaporan Kebocoran Data</strong>
+                      <span class="edu-sop-meta"><i class="fa-regular fa-file-pdf" style="color:#DC2626;" aria-hidden="true"></i> <span class="mono">sop-pelindungan-data-forensik.pdf</span> &bull; Bukti &amp; kepatuhan</span>
+                    </span>
+                  </label>
+                  <div style="padding-top:8px; border-top:1px solid #F1F5F9; display:flex; justify-content:flex-end;">
+                    <a href="docs/sop/sop-pelindungan-data-forensik.pdf" target="_blank" rel="noopener noreferrer" class="edu-link">Buka PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid" style="margin-bottom:16px;">
+                <div class="form-group">
+                  <label for="sopNama">Nama / PIC Tim *</label>
+                  <input type="text" id="sopNama" required placeholder="Contoh: Tim IT / SOC">
+                </div>
+                <div class="form-group">
+                  <label for="sopEmail">Email Resmi *</label>
+                  <input type="email" id="sopEmail" required placeholder="nama@instansi.go.id / .co.id">
+                </div>
+              </div>
+
+              <div class="edu-sop-actions" style="border-top-color:#DBEAFE;">
+                <span id="sopSelectedCount" class="mono" style="font-size:12.5px; color:#3B5BDB; font-weight:700;">1 dokumen PDF dipilih</span>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button type="button" id="sopSelectAllBtn" class="edu-chip" style="border-radius:10px;">Pilih Semua PDF</button>
+                  <button type="submit" class="btn-primary"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Akses / Unduh PDF Terpilih</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+  <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="edu-cta" style="position:relative; overflow:hidden; background:linear-gradient(120deg, #3B5BDB 0%, #4C6EF5 58%, #2563EB 100%); color:#FFFFFF; border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:26px 28px; box-shadow:0 14px 34px rgba(37, 99, 235, 0.22); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+          <!-- Grafis Geometris Halus -->
+          <svg viewBox="0 0 240 160" aria-hidden="true" style="position:absolute; right:-30px; top:-25px; width:190px; height:130px; pointer-events:none; z-index:0;">
+            <circle cx="175" cy="45" r="68" fill="#FFFFFF" fill-opacity="0.08"></circle>
+            <circle cx="200" cy="85" r="36" fill="#FACC15" fill-opacity="0.16"></circle>
+          </svg>
+
+          <div style="position:relative; z-index:1; max-width:620px;">
+            <span class="mono" style="display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#FDE047; margin-bottom:6px;">
+              Saluran Pelaporan Cepat
+            </span>
+            <h3 style="margin:0 0 6px; font-size:clamp(19px, 2.4vw, 24px); font-weight:800; color:#FFFFFF;">
+              Menemukan kejanggalan atau mengalami insiden?
+            </h3>
+            <p style="margin:0; font-size:14px; line-height:1.6; color:rgba(255,255,255,0.92);">
+              Laporkan segera agar tim kami dapat membantu menilai, mengisolasi, dan menangani insiden secara tepat.
+            </p>
+          </div>
+
+          <div style="position:relative; z-index:1; flex-shrink:0;">
+            <button type="button" class="btn-lapor open-incident-modal" style="display:inline-flex; align-items:center; gap:8px; padding:12px 18px; font-size:13px; font-weight:700; background:#FFFFFF !important; color:#DC2626 !important; border:none; border-radius:10px; box-shadow:0 8px 20px rgba(15, 23, 42, 0.22); cursor:pointer;">
+              <i class="fa-solid fa-triangle-exclamation" style="color:#DC2626 !important;" aria-hidden="true"></i>
+              <span>LAPOR INSIDEN</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="edu-disclaimer" style="margin:14px 4px 0; font-size:12.5px; line-height:1.6; color:#64748B;">
+         
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+    <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap" style="display:flex; align-items:center; gap:10px;">
+            <img src="img/radnet.png" alt="radneXt" class="brand-logo">
+            <div class="brand-text">
+              <strong style="display:block; font-size:18px; color:#ffffff; letter-spacing:0.5px;">CSIRT</strong>
+              <span style="display:block; font-size:11px; color:#CBD5E1;">Tim Tanggap Insiden Siber</span>
+            </div>
+          </div>
+          <p>CSIRT mengoordinasikan penanganan insiden siber dan perlindungan infrastruktur informasi vital secara sigap dan terukur.</p>
+          <div class="footer-contacts-meta" style="margin-top:12px; font-size:12px; color:#94A3B8; display:flex; flex-direction:column; gap:6px;">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i> <strong class="mono">150-CSIRT</strong> (24/7)</span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="mono">cert@csirt.id</span></span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <strong>Kontak</strong>
+          <ul>
+            <li><a href="tel:15027478">Hotline 150-CSIRT</a></li>
+            <li><a href="mailto:cert@csirt.id">cert@csirt.id</a></li>
+            <li><a href="mailto:insiden@csirt.id">insiden@csirt.id</a></li>
+            <li><a href="beranda.html#konsultasi">Formulir konsultasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <strong>Tautan &amp; Regulasi</strong>
+          <ul>
+            <li><a href="profile.html">Profil CSIRT</a></li>
+            <li><a href="pantau.html">Wilayah pantau</a></li>
+            <li><a href="peringatansiber.html">Peringatan siber</a></li>
+            <li><a href="edukasi.html">Edukasi dan media</a></li>
+            <li><a href="profile.html#rfc2350">RFC 2350</a></li>
+            <li><a href="profile.html#regulasi">UU No. 27 Tahun 2022 tentang PDP</a></li>
+            <li><a href="profile.html#regulasi">Perpres No. 82 Tahun 2022 tentang IIK</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 CSIRT. Hak cipta dilindungi.</span>
+        <span>Standar RFC 2350 &amp; koordinasi keamanan siber nasional.</span>
+      </div>
+    </div>
+  </footer>
+  <!-- MODAL LAPOR INSIDEN DARURAT -->
+  <div class="modal-backdrop" id="incidentModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="incidentModalTitle">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:var(--red-alert);">Prosedur darurat TLP:AMBER/RED</span>
+          <h3 id="incidentModalTitle" style="font-size:18px; color:var(--navy-primary);">Formulir lapor insiden siber</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup formulir">&times;</button>
+      </div>
+      <form id="incidentForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentOrg">Instansi / Organisasi Pelapor *</label>
+          <input id="incidentOrg" type="text" required placeholder="Nama instansi atau pengelola IIV">
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="form-group">
+            <label for="incidentTlp">Klasifikasi TLP *</label>
+            <select id="incidentTlp">
+              <option value="TLP:RED">TLP:RED (Sangat Rahasia)</option>
+              <option value="TLP:AMBER" selected>TLP:AMBER (Terbatas)</option>
+              <option value="TLP:GREEN">TLP:GREEN (Komunitas)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="incidentCriticality">Tingkat Kritikalitas *</label>
+            <select id="incidentCriticality">
+              <option value="P1">Kritis (P1) - Sistem Lumpuh</option>
+              <option value="P2">Tinggi (P2) - Gangguan Utama</option>
+              <option value="P3">Sedang (P3) - Anomali/Intrusi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="incidentType">Jenis Insiden *</label>
+          <select id="incidentType">
+            <option>Ransomware / Enkripsi Sistem</option>
+            <option>Kebocoran Data (Data Breach)</option>
+            <option>Web Defacement / Pengambilalihan Akun</option>
+            <option>Serangan DDoS</option>
+            <option>Malware / APT</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="incidentChronology">Kronologi Singkat &amp; IP/Domain Terdampak *</label>
+          <textarea id="incidentChronology" rows="3" required placeholder="Cantumkan waktu kejadian, IP/URL terdampak, dan kontak PIC 24/7..."></textarea>
+        </div>
+        <button type="submit" class="btn-emergency-full" style="margin-top:0;">
+          Kirim laporan insiden
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotif" role="status" aria-live="polite" aria-atomic="true">
+    <i class="fa-solid fa-circle-check" style="color:#22C55E; font-size:18px;" aria-hidden="true"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    (function () {
+      const sopForm = document.getElementById('sopPdfForm');
+      const selectAllBtn = document.getElementById('sopSelectAllBtn');
+      const countLabel = document.getElementById('sopSelectedCount');
+      const toastEl = document.getElementById('toastNotif');
+      const toastMsg = document.getElementById('toastMessage');
+
+      if (!sopForm) return;
+
+      const checkboxes = () => Array.from(sopForm.querySelectorAll('input[name="sopDoc"]'));
+
+      function updateCount() {
+        const selected = checkboxes().filter((cb) => cb.checked);
+        if (countLabel) {
+          countLabel.textContent = selected.length + ' dokumen PDF dipilih';
+        }
+        if (selectAllBtn) {
+          selectAllBtn.textContent = selected.length === checkboxes().length ? 'Batal Pilih Semua' : 'Pilih Semua PDF';
+        }
+      }
+
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(window.__sopToastTimer);
+        window.__sopToastTimer = setTimeout(() => toastEl.classList.remove('show'), 3500);
+      }
+
+      sopForm.addEventListener('change', updateCount);
+
+      if (selectAllBtn) {
+        selectAllBtn.addEventListener('click', () => {
+          const allChecked = checkboxes().every((cb) => cb.checked);
+          checkboxes().forEach((cb) => {
+            cb.checked = !allChecked;
+          });
+          updateCount();
+        });
+      }
+
+      sopForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const selected = checkboxes().filter((cb) => cb.checked);
+        if (selected.length === 0) {
+          showToast('Pilih minimal satu dokumen PDF SOP terlebih dahulu.');
+          return;
+        }
+        const files = selected.map((cb) => cb.dataset.file);
+        files.slice(0, 2).forEach((file) => {
+          window.open('docs/sop/' + file, '_blank', 'noopener,noreferrer');
+        });
+        showToast('Memproses ' + files.length + ' dokumen PDF SOP: ' + files.join(', '));
+      });
+
+      updateCount();
+    })();
+  </script>
+
+  <script src="js/edukasi.js"></script>
+  <script src="js/navbar.js"></script>
+</body>
+</html>
